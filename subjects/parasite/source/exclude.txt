@@ -1,17 +1,21 @@
 # 太糊、空白、只拍到字卡，或放錯資料夾（Ancylostoma duodenale 資料夾裡有一張其實是 Brugia malayi 圖卡）
-Cestoda/Taenia saginata/20261116_073914807_iOS.heic
-Cestoda/Taenia saginata/20261116_073922456_iOS.heic
-Nematoda/Ancylostoma duodenale/20261130_062310056_iOS.heic
-Nematoda/Necator americanus/20261130_061948572_iOS.heic
-Nematoda/Trichostrongylus orientalis/Egg/20261130_061020952_iOS.heic
-Protozoa/Acanthamoeba spp/20261019_080127706_iOS.heic
-Protozoa/Babesia spp/20261019_080632794_iOS.heic
-Protozoa/Entamoeba coli/Cyst/20261019_075729507_iOS.heic
-Protozoa/Giardia lamblia/Trophozoite/20261019_075925874_iOS.heic
-Protozoa/Naegleria spp/組織切片中.heic
-Protozoa/Plasmodium spp/20260925_181713000_iOS.jpg
-Protozoa/Toxoplasma gondii/Tachizoite/20261019_080837600_iOS.heic
-Protozoa/Trypanosoma spp/Trypanosoma cruzi/20261019_080416519_iOS.heic
-Trematoda/Clonorchis sinensis/Egg/20261102_065342809_iOS.heic
-Trematoda/Fasciola hepatica/Adult/20261102_064312886_iOS.heic
-Trematoda/Fasciola hepatica/Egg/20261102_065026291_iOS.heic
+顯微鏡照片/Cestoda/Taenia saginata/20261116_073914807_iOS.heic
+顯微鏡照片/Cestoda/Taenia saginata/20261116_073922456_iOS.heic
+顯微鏡照片/Nematoda/Ancylostoma duodenale/20261130_062310056_iOS.heic
+顯微鏡照片/Nematoda/Necator americanus/20261130_061948572_iOS.heic
+顯微鏡照片/Nematoda/Trichostrongylus orientalis/Egg/20261130_061020952_iOS.heic
+顯微鏡照片/Protozoa/Acanthamoeba spp/20261019_080127706_iOS.heic
+顯微鏡照片/Protozoa/Babesia spp/20261019_080632794_iOS.heic
+顯微鏡照片/Protozoa/Entamoeba coli/Cyst/20261019_075729507_iOS.heic
+顯微鏡照片/Protozoa/Giardia lamblia/Trophozoite/20261019_075925874_iOS.heic
+顯微鏡照片/Protozoa/Naegleria spp/組織切片中.heic
+顯微鏡照片/Protozoa/Plasmodium spp/20260925_181713000_iOS.jpg
+顯微鏡照片/Protozoa/Toxoplasma gondii/Tachizoite/20261019_080837600_iOS.heic
+顯微鏡照片/Protozoa/Trypanosoma spp/Trypanosoma cruzi/20261019_080416519_iOS.heic
+顯微鏡照片/Trematoda/Clonorchis sinensis/Egg/20261102_065342809_iOS.heic
+顯微鏡照片/Trematoda/Fasciola hepatica/Adult/20261102_064312886_iOS.heic
+顯微鏡照片/Trematoda/Fasciola hepatica/Egg/20261102_065026291_iOS.heic
+# 題庫寄蟲實驗：太糊或看不清楚（2026-12-13 子代理＋目視）
+題庫寄蟲實驗/Cestoda/Hymenolepis nana/孕節/寄蟲實驗圖-p106-114.jpg
+題庫寄蟲實驗/Nematoda/Ascaris lumbricoides/雌成蟲/寄蟲實驗自拍-n079.jpg
+題庫寄蟲實驗/Protozoa/Giardia lamblia/Trophozoite/寄蟲實驗圖-p004-004.jpg

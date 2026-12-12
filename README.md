@@ -71,10 +71,12 @@ tools/build_subject.py     把照片資料夾變成一個科目
 | `exclude.txt` | 一行一個照片的相對路徑，不放進題庫。 |
 | `masks.json` | `{"相對路徑": [[x0,y0,x1,y1]]}`：自動塗黑漏掉的地方，用 0–1 的比例座標補塗。 |
 
-寄生蟲科目的設定檔可以當範例。寄生蟲科目的指令是：
+`--src` 可以給好幾個照片資料夾。超過一個時，`exclude.txt` 和 `masks.json` 裡的路徑要用資料夾名稱開頭（例如 `顯微鏡照片/Cestoda/...`）。
+
+寄生蟲科目的設定檔可以當範例。它的照片來自兩個資料夾：自己拍的顯微鏡照片，以及題庫練習「寄蟲實驗」去重後留下的 63 張圖（去重紀錄在 `source/quizbank_merge.csv`）。指令是：
 
 ```
-python tools/build_subject.py --src "D:/題庫練習/寄生蟲相簿/顯微鏡照片" --id parasite --name 寄生蟲學實驗 --unit 種蟲 --note "圖卡上印的學名已經遮掉。" --green
+python tools/build_subject.py --src "D:/題庫練習/寄生蟲相簿/顯微鏡照片" --src "D:/題庫練習/寄生蟲相簿/題庫寄蟲實驗" --id parasite --name 寄生蟲學實驗 --unit 種蟲 --note "圖卡上印的學名已經遮掉。" --green
 ```
 
 ## 開 GitHub Pages

@@ -4,7 +4,7 @@
 照片資料夾的樣子（第二層資料夾的名字就是答案）：
     <照片資料夾>/<分類>/<答案>/[<時期或細項>/...]/*.heic|jpg|jpeg|png
 
-用法（在 repo 根目錄執行）：
+用法（在 repo 根目錄執行；--src 可以給好幾個資料夾）：
     python tools/build_subject.py --src "D:/題庫練習/寄生蟲相簿/顯微鏡照片" --id parasite --name "寄生蟲學實驗"
 
 subjects/<id>/source/ 底下的設定檔（都可以不放）：
@@ -126,7 +126,7 @@ def job(a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--src', required=True, help='整理好的照片資料夾')
+    ap.add_argument('--src', required=True, action='append', help='整理好的照片資料夾（可以給好幾次；超過一個時，設定檔裡的路徑要加上資料夾名稱開頭）')
     ap.add_argument('--id', required=True, help='科目代號（英文小寫，例如 parasite、histology）')
     ap.add_argument('--name', required=True, help='科目名稱（例如 寄生蟲學實驗）')
     ap.add_argument('--prompt', default='打出完整學名，Enter 送出', help='作答框提示字')
@@ -151,13 +151,17 @@ def main():
     if os.path.exists(os.path.join(cfg, 'masks.json')):
         masks = {k.replace('\\', '/'): v for k, v in json.load(open(os.path.join(cfg, 'masks.json'), encoding='utf-8')).items()}
 
-    files = []
-    for d, _, fs in os.walk(args.src):
-        for f in fs:
-            if f.lower().endswith(EXT):
-                rel = os.path.relpath(os.path.join(d, f), args.src).replace('\\', '/')
-                if len(rel.split('/')) >= 3:
-                    files.append(rel)
+    files, srcmap = [], {}
+    multi = len(args.src) > 1
+    for src in args.src:
+        base = os.path.basename(os.path.normpath(src))
+        for d, _, fs in os.walk(src):
+            for f in fs:
+                if f.lower().endswith(EXT):
+                    r0 = os.path.relpath(os.path.join(d, f), src).replace('\\', '/')
+                    if len(r0.split('/')) >= 3:
+                        key = base + '/' + r0 if multi else r0
+                        files.append(key); srcmap[key] = (os.path.join(src, r0), r0)
     files.sort()
     if any(f.lower().endswith(('.heic', '.heif')) for f in files) and not pillow_heif:
         sys.exit('有 HEIC 照片，請先 pip install pillow-heif')
@@ -166,7 +170,7 @@ def main():
     for rel in files:
         if rel in excl or rel.rsplit('.', 1)[0] in excl:
             skipped.append(rel); continue
-        parts = rel.split('/')
+        parts = srcmap[rel][1].split('/')
         catf, mid = parts[0], parts[1:-1]
         known = {f for f, _ in over}
         ai = max([i for i, x in enumerate(mid) if x in known], default=0)  # 最深一層有寫在 answers.csv 的資料夾就是答案
@@ -197,7 +201,7 @@ def main():
         if s['zh']:
             vocab_zh.add(s['zh'].split('（')[0])
     for rel in files:
-        for w in re.split(r'[\s/_]+', rel.rsplit('/', 1)[0]):
+        for w in re.split(r'[\s/_]+', srcmap[rel][1].rsplit('/', 1)[0]):
             if len(w) >= 4 and w.isascii():
                 vocab_lat.add(w.lower())
     vocab_lat -= {'egg', 'eggs', 'adult', 'larva', 'form'}
@@ -206,7 +210,7 @@ def main():
     shutil.rmtree(img_dir, ignore_errors=True); os.makedirs(img_dir)
     rev = os.path.join(root, 'build', args.id, 'review')
     shutil.rmtree(rev, ignore_errors=True); os.makedirs(rev)
-    jobs = [(os.path.join(args.src, c['_rel']), os.path.join(img_dir, c['id'] + '.jpg'), os.path.join(rev, c['id'] + '.jpg'),
+    jobs = [(srcmap[c['_rel']][0], os.path.join(img_dir, c['id'] + '.jpg'), os.path.join(rev, c['id'] + '.jpg'),
              masks.get(c['_rel'], []), sorted(vocab_lat), sorted(vocab_zh), args.green, not args.no_ocr) for c in cards]
     with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 0)) as ex:
         masked = sum(1 for k in ex.map(job, jobs) if k)

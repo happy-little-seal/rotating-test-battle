@@ -1,1112 +1,1472 @@
 [
 {
 "id": "p001",
-"sp": "diphyllobothrium-latum",
+"sp": "flea",
 "img": "img/p001.jpg",
-"st": "蟲卵"
+"st": "成蟲"
 },
 {
 "id": "p002",
-"sp": "diphyllobothrium-latum",
+"sp": "mites",
 "img": "img/p002.jpg",
-"st": "蟲卵"
+"st": "成蟲"
 },
 {
 "id": "p003",
-"sp": "diphyllobothrium-latum",
+"sp": "paederus-fuscipes",
 "img": "img/p003.jpg",
-"st": "節片"
+"st": "成蟲"
 },
 {
 "id": "p004",
-"sp": "diphyllobothrium-latum",
+"sp": "pediculus-humanus-capitis",
 "img": "img/p004.jpg",
-"st": "節片"
+"st": "成蟲"
 },
 {
 "id": "p005",
-"sp": "dipylidium-caninum",
+"sp": "pediculus-humanus-humanus",
 "img": "img/p005.jpg",
-"st": "蟲卵"
+"st": "成蟲"
 },
 {
 "id": "p006",
-"sp": "dipylidium-caninum",
+"sp": "phthirus-pubis",
 "img": "img/p006.jpg",
-"st": "蟲卵"
+"st": "成蟲"
 },
 {
 "id": "p007",
-"sp": "dipylidium-caninum",
+"sp": "tick",
 "img": "img/p007.jpg",
-"st": "節片"
+"st": "幼蟲"
 },
 {
 "id": "p008",
-"sp": "dipylidium-caninum",
+"sp": "diphyllobothrium-latum",
 "img": "img/p008.jpg",
-"st": "節片"
+"st": "成蟲"
 },
 {
 "id": "p009",
 "sp": "dipylidium-caninum",
 "img": "img/p009.jpg",
-"st": "節片"
+"st": "頭節"
 },
 {
 "id": "p010",
-"sp": "dipylidium-caninum",
+"sp": "hymenolepis-diminuta",
 "img": "img/p010.jpg",
-"st": "節片"
+"st": "成蟲"
 },
 {
 "id": "p011",
-"sp": "dipylidium-caninum",
+"sp": "hymenolepis-diminuta",
 "img": "img/p011.jpg",
-"st": "節片"
+"st": "成熟節片"
 },
 {
 "id": "p012",
-"sp": "echinococcus-granulosus",
+"sp": "hymenolepis-nana",
 "img": "img/p012.jpg",
 "st": "成蟲"
 },
 {
 "id": "p013",
-"sp": "echinococcus-granulosus",
+"sp": "hymenolepis-nana",
 "img": "img/p013.jpg",
-"st": "成蟲"
+"st": "頭節"
 },
 {
 "id": "p014",
-"sp": "echinococcus-granulosus",
+"sp": "spirometra-mansonoides",
 "img": "img/p014.jpg",
-"st": "包蟲砂"
+"st": "成熟節片"
 },
 {
 "id": "p015",
-"sp": "echinococcus-multilocularis",
+"sp": "spirometra-mansonoides",
 "img": "img/p015.jpg",
-"st": ""
+"st": "裂頭蚴"
 },
 {
 "id": "p016",
-"sp": "echinococcus-multilocularis",
+"sp": "taenia-saginata",
 "img": "img/p016.jpg",
-"st": ""
+"st": "頭節"
 },
 {
 "id": "p017",
-"sp": "hymenolepis-diminuta",
+"sp": "ascaris-lumbricoides",
 "img": "img/p017.jpg",
 "st": "成蟲"
 },
 {
 "id": "p018",
-"sp": "hymenolepis-diminuta",
+"sp": "ascaris-lumbricoides",
 "img": "img/p018.jpg",
 "st": "成蟲"
 },
 {
 "id": "p019",
-"sp": "hymenolepis-diminuta",
+"sp": "ascaris-lumbricoides",
 "img": "img/p019.jpg",
-"st": "蟲卵"
+"st": "成蟲"
 },
 {
 "id": "p020",
-"sp": "hymenolepis-diminuta",
+"sp": "enterobius-vermicularis",
 "img": "img/p020.jpg",
-"st": "蟲卵"
+"st": "成蟲"
 },
 {
 "id": "p021",
-"sp": "hymenolepis-nana",
+"sp": "hookworm",
 "img": "img/p021.jpg",
-"st": "蟲卵"
+"st": "成蟲"
 },
 {
 "id": "p022",
-"sp": "hymenolepis-nana",
+"sp": "hookworm-egg",
 "img": "img/p022.jpg",
 "st": "蟲卵"
 },
 {
 "id": "p023",
-"sp": "hymenolepis-nana",
+"sp": "hookworm-egg",
 "img": "img/p023.jpg",
-"st": "節片"
+"st": "蟲卵"
 },
 {
 "id": "p024",
-"sp": "hymenolepis-nana",
+"sp": "necator-americanus",
 "img": "img/p024.jpg",
-"st": "節片"
+"st": "成蟲前端"
 },
 {
 "id": "p025",
-"sp": "hymenolepis-nana",
+"sp": "strongyloides-stercoralis",
 "img": "img/p025.jpg",
-"st": "節片"
+"st": "絲狀幼蟲"
 },
 {
 "id": "p026",
-"sp": "hymenolepis-nana",
+"sp": "trichinella-spiralis",
 "img": "img/p026.jpg",
-"st": "頭節"
+"st": "幼蟲"
 },
 {
 "id": "p027",
-"sp": "hymenolepis-nana",
+"sp": "trichinella-spiralis",
 "img": "img/p027.jpg",
-"st": "頭節"
+"st": "幼蟲"
 },
 {
 "id": "p028",
-"sp": "spirometra-mansonoides",
+"sp": "wuchereria-bancrofti",
 "img": "img/p028.jpg",
-"st": "蟲卵"
+"st": "微絲蚴"
 },
 {
 "id": "p029",
-"sp": "spirometra-mansonoides",
+"sp": "wuchereria-bancrofti",
 "img": "img/p029.jpg",
-"st": "蟲卵"
+"st": "微絲蚴"
 },
 {
 "id": "p030",
-"sp": "spirometra-mansonoides",
+"sp": "acanthocephala",
 "img": "img/p030.jpg",
-"st": "節片"
+"st": "成蟲"
 },
 {
 "id": "p031",
-"sp": "spirometra-mansonoides",
+"sp": "balantidium-coli",
 "img": "img/p031.jpg",
-"st": "節片"
+"st": "營養體"
 },
 {
 "id": "p032",
-"sp": "spirometra-mansonoides",
+"sp": "entamoeba-coli",
 "img": "img/p032.jpg",
-"st": "頭節"
+"st": "囊體"
 },
 {
 "id": "p033",
-"sp": "spirometra-mansonoides",
+"sp": "entamoeba-histolytica",
 "img": "img/p033.jpg",
-"st": "頭節"
+"st": "囊體"
 },
 {
 "id": "p034",
-"sp": "taenia-saginata",
+"sp": "giardia-lamblia",
 "img": "img/p034.jpg",
-"st": ""
+"st": "囊體"
 },
 {
 "id": "p035",
-"sp": "taenia-saginata",
+"sp": "leishmania-donovani",
 "img": "img/p035.jpg",
-"st": ""
+"st": "無鞭毛體"
 },
 {
 "id": "p036",
-"sp": "taenia-solium",
+"sp": "leishmania-donovani",
 "img": "img/p036.jpg",
-"st": "囊尾蚴"
+"st": "無鞭毛體"
 },
 {
 "id": "p037",
-"sp": "taenia-solium",
+"sp": "plasmodium-falciparum",
 "img": "img/p037.jpg",
-"st": "囊尾蚴"
+"st": "環狀體"
 },
 {
 "id": "p038",
-"sp": "taenia",
+"sp": "plasmodium-falciparum",
 "img": "img/p038.jpg",
-"st": "蟲卵"
+"st": "配子母細胞"
 },
 {
 "id": "p039",
-"sp": "taenia",
+"sp": "plasmodium-falciparum",
 "img": "img/p039.jpg",
-"st": "蟲卵"
+"st": "配子母細胞"
 },
 {
 "id": "p040",
-"sp": "taenia-solium",
+"sp": "plasmodium-falciparum",
 "img": "img/p040.jpg",
-"st": "頭節"
+"st": "配子母細胞"
 },
 {
 "id": "p041",
-"sp": "taenia-solium",
+"sp": "plasmodium-vivax",
 "img": "img/p041.jpg",
-"st": "頭節"
+"st": "環狀體"
 },
 {
 "id": "p042",
-"sp": "taenia-solium",
+"sp": "sarcocystis",
 "img": "img/p042.jpg",
-"st": "頭節"
+"st": "組織囊體"
 },
 {
 "id": "p043",
-"sp": "ancylostoma-caninum",
+"sp": "toxoplasma-gondii",
 "img": "img/p043.jpg",
-"st": ""
+"st": "營養體"
 },
 {
 "id": "p044",
-"sp": "ancylostoma-duodenale",
+"sp": "toxoplasma-gondii",
 "img": "img/p044.jpg",
-"st": ""
+"st": "營養體"
 },
 {
 "id": "p045",
-"sp": "ancylostoma-duodenale",
+"sp": "trichomonas-vaginalis",
 "img": "img/p045.jpg",
-"st": ""
+"st": "營養體"
 },
 {
 "id": "p046",
-"sp": "ancylostoma-duodenale",
+"sp": "trypanosoma-brucei",
 "img": "img/p046.jpg",
-"st": ""
+"st": "錐鞭毛體"
 },
 {
 "id": "p047",
-"sp": "ancylostoma-duodenale",
+"sp": "trypanosoma-brucei",
 "img": "img/p047.jpg",
-"st": ""
+"st": "錐鞭毛體"
 },
 {
 "id": "p048",
-"sp": "ancylostoma-duodenale",
+"sp": "iodamoeba-b-tschlii",
 "img": "img/p048.jpg",
-"st": ""
+"st": "囊體"
 },
 {
 "id": "p049",
-"sp": "ancylostoma-duodenale",
+"sp": "clonorchis-sinensis",
 "img": "img/p049.jpg",
-"st": ""
+"st": "成蟲"
 },
 {
 "id": "p050",
-"sp": "ancylostoma-duodenale",
+"sp": "clonorchis-sinensis",
 "img": "img/p050.jpg",
-"st": ""
+"st": "成蟲"
 },
 {
 "id": "p051",
-"sp": "ancylostoma-duodenale",
+"sp": "clonorchis-sinensis",
 "img": "img/p051.jpg",
-"st": ""
+"st": "成蟲"
 },
 {
 "id": "p052",
-"sp": "angiostrongylus-cantonensis",
+"sp": "clonorchis-sinensis",
 "img": "img/p052.jpg",
-"st": ""
+"st": "蟲卵"
 },
 {
 "id": "p053",
-"sp": "ascaris-lumbricoides",
+"sp": "echinostoma",
 "img": "img/p053.jpg",
-"st": "受精卵"
+"st": "頭部"
 },
 {
 "id": "p054",
-"sp": "ascaris-lumbricoides",
+"sp": "fasciolopsis-buski",
 "img": "img/p054.jpg",
-"st": "受精卵"
+"st": "成蟲"
 },
 {
 "id": "p055",
-"sp": "ascaris-lumbricoides",
+"sp": "paragonimus-westermani",
 "img": "img/p055.jpg",
-"st": "未受精卵"
+"st": "成蟲"
 },
 {
 "id": "p056",
-"sp": "ascaris-lumbricoides",
+"sp": "schistosoma-haematobium",
 "img": "img/p056.jpg",
-"st": "未受精卵"
+"st": "成蟲"
 },
 {
 "id": "p057",
-"sp": "brugia-malayi",
+"sp": "schistosoma-haematobium",
 "img": "img/p057.jpg",
-"st": ""
+"st": "成蟲"
 },
 {
 "id": "p058",
-"sp": "brugia-malayi",
+"sp": "schistosoma-haematobium",
 "img": "img/p058.jpg",
-"st": ""
+"st": "成蟲"
 },
 {
 "id": "p059",
-"sp": "brugia-malayi",
+"sp": "schistosoma-haematobium",
 "img": "img/p059.jpg",
-"st": ""
+"st": "成蟲"
 },
 {
 "id": "p060",
-"sp": "capillaria-philippinensis",
+"sp": "schistosoma-haematobium",
 "img": "img/p060.jpg",
 "st": "蟲卵"
 },
 {
 "id": "p061",
-"sp": "capillaria-philippinensis",
+"sp": "diphyllobothrium-latum",
 "img": "img/p061.jpg",
 "st": "蟲卵"
 },
 {
 "id": "p062",
-"sp": "capillaria-philippinensis",
+"sp": "diphyllobothrium-latum",
 "img": "img/p062.jpg",
 "st": "蟲卵"
 },
 {
 "id": "p063",
-"sp": "enterobius-vermicularis",
+"sp": "diphyllobothrium-latum",
 "img": "img/p063.jpg",
-"st": "成蟲"
+"st": "節片"
 },
 {
 "id": "p064",
-"sp": "enterobius-vermicularis",
+"sp": "diphyllobothrium-latum",
 "img": "img/p064.jpg",
-"st": "成蟲"
+"st": "節片"
 },
 {
 "id": "p065",
-"sp": "enterobius-vermicularis",
+"sp": "dipylidium-caninum",
 "img": "img/p065.jpg",
-"st": "成蟲"
+"st": "蟲卵"
 },
 {
 "id": "p066",
-"sp": "enterobius-vermicularis",
+"sp": "dipylidium-caninum",
 "img": "img/p066.jpg",
-"st": "成蟲"
+"st": "蟲卵"
 },
 {
 "id": "p067",
-"sp": "enterobius-vermicularis",
+"sp": "dipylidium-caninum",
 "img": "img/p067.jpg",
-"st": "蟲卵"
+"st": "節片"
 },
 {
 "id": "p068",
-"sp": "enterobius-vermicularis",
+"sp": "dipylidium-caninum",
 "img": "img/p068.jpg",
-"st": "蟲卵"
+"st": "節片"
 },
 {
 "id": "p069",
-"sp": "hookworm-egg",
+"sp": "dipylidium-caninum",
 "img": "img/p069.jpg",
-"st": "蟲卵"
+"st": "節片"
 },
 {
 "id": "p070",
-"sp": "hookworm-egg",
+"sp": "dipylidium-caninum",
 "img": "img/p070.jpg",
-"st": "蟲卵"
+"st": "節片"
 },
 {
 "id": "p071",
-"sp": "necator-americanus",
+"sp": "dipylidium-caninum",
 "img": "img/p071.jpg",
-"st": ""
+"st": "節片"
 },
 {
 "id": "p072",
-"sp": "onchocerca-volvulus",
+"sp": "echinococcus-granulosus",
 "img": "img/p072.jpg",
-"st": ""
+"st": "成蟲"
 },
 {
 "id": "p073",
-"sp": "strongyloides-stercoralis",
+"sp": "echinococcus-granulosus",
 "img": "img/p073.jpg",
-"st": ""
+"st": "成蟲"
 },
 {
 "id": "p074",
-"sp": "strongyloides-stercoralis",
+"sp": "echinococcus-granulosus",
 "img": "img/p074.jpg",
-"st": ""
+"st": "包蟲砂"
 },
 {
 "id": "p075",
-"sp": "strongyloides-stercoralis",
+"sp": "echinococcus-multilocularis",
 "img": "img/p075.jpg",
 "st": ""
 },
 {
 "id": "p076",
-"sp": "strongyloides-stercoralis",
+"sp": "echinococcus-multilocularis",
 "img": "img/p076.jpg",
-"st": "桿狀幼蟲"
+"st": ""
 },
 {
 "id": "p077",
-"sp": "strongyloides-stercoralis",
+"sp": "hymenolepis-diminuta",
 "img": "img/p077.jpg",
-"st": "桿狀幼蟲"
+"st": "成蟲"
 },
 {
 "id": "p078",
-"sp": "strongyloides-stercoralis",
+"sp": "hymenolepis-diminuta",
 "img": "img/p078.jpg",
-"st": "桿狀幼蟲"
+"st": "成蟲"
 },
 {
 "id": "p079",
-"sp": "toxocara",
+"sp": "hymenolepis-diminuta",
 "img": "img/p079.jpg",
 "st": "蟲卵"
 },
 {
 "id": "p080",
-"sp": "toxocara",
+"sp": "hymenolepis-diminuta",
 "img": "img/p080.jpg",
 "st": "蟲卵"
 },
 {
 "id": "p081",
-"sp": "toxocara",
+"sp": "hymenolepis-nana",
 "img": "img/p081.jpg",
 "st": "蟲卵"
 },
 {
 "id": "p082",
-"sp": "trichinella-spiralis",
+"sp": "hymenolepis-nana",
 "img": "img/p082.jpg",
-"st": "幼蟲"
+"st": "蟲卵"
 },
 {
 "id": "p083",
-"sp": "trichinella-spiralis",
+"sp": "hymenolepis-nana",
 "img": "img/p083.jpg",
-"st": "幼蟲"
+"st": "節片"
 },
 {
 "id": "p084",
-"sp": "trichostrongylus-orientalis",
+"sp": "hymenolepis-nana",
 "img": "img/p084.jpg",
-"st": "蟲卵"
+"st": "節片"
 },
 {
 "id": "p085",
-"sp": "trichuris-trichiura",
+"sp": "hymenolepis-nana",
 "img": "img/p085.jpg",
-"st": "成蟲"
+"st": "節片"
 },
 {
 "id": "p086",
-"sp": "trichuris-trichiura",
+"sp": "hymenolepis-nana",
 "img": "img/p086.jpg",
-"st": "成蟲"
+"st": "頭節"
 },
 {
 "id": "p087",
-"sp": "trichuris-trichiura",
+"sp": "hymenolepis-nana",
 "img": "img/p087.jpg",
-"st": "蟲卵"
+"st": "頭節"
 },
 {
 "id": "p088",
-"sp": "trichuris-trichiura",
+"sp": "spirometra-mansonoides",
 "img": "img/p088.jpg",
 "st": "蟲卵"
 },
 {
 "id": "p089",
-"sp": "wuchereria-bancrofti",
+"sp": "spirometra-mansonoides",
 "img": "img/p089.jpg",
-"st": ""
+"st": "蟲卵"
 },
 {
 "id": "p090",
-"sp": "wuchereria-bancrofti",
+"sp": "spirometra-mansonoides",
 "img": "img/p090.jpg",
-"st": ""
+"st": "節片"
 },
 {
 "id": "p091",
-"sp": "acanthamoeba",
+"sp": "spirometra-mansonoides",
 "img": "img/p091.jpg",
-"st": ""
+"st": "節片"
 },
 {
 "id": "p092",
-"sp": "babesia",
+"sp": "spirometra-mansonoides",
 "img": "img/p092.jpg",
-"st": ""
+"st": "頭節"
 },
 {
 "id": "p093",
-"sp": "balantidium-coli",
+"sp": "spirometra-mansonoides",
 "img": "img/p093.jpg",
-"st": ""
+"st": "頭節"
 },
 {
 "id": "p094",
-"sp": "balantidium-coli",
+"sp": "taenia-saginata",
 "img": "img/p094.jpg",
 "st": ""
 },
 {
 "id": "p095",
-"sp": "blastocystis-hominis",
+"sp": "taenia-saginata",
 "img": "img/p095.jpg",
 "st": ""
 },
 {
 "id": "p096",
-"sp": "blastocystis-hominis",
+"sp": "taenia-solium",
 "img": "img/p096.jpg",
-"st": ""
+"st": "囊尾蚴"
 },
 {
 "id": "p097",
-"sp": "endolimax-nana",
+"sp": "taenia-solium",
 "img": "img/p097.jpg",
-"st": ""
+"st": "囊尾蚴"
 },
 {
 "id": "p098",
-"sp": "endolimax-nana",
+"sp": "taenia",
 "img": "img/p098.jpg",
-"st": ""
+"st": "蟲卵"
 },
 {
 "id": "p099",
-"sp": "entamoeba-coli",
+"sp": "taenia",
 "img": "img/p099.jpg",
-"st": "囊體"
+"st": "蟲卵"
 },
 {
 "id": "p100",
-"sp": "entamoeba-coli",
+"sp": "taenia-solium",
 "img": "img/p100.jpg",
-"st": "營養體"
+"st": "頭節"
 },
 {
 "id": "p101",
-"sp": "entamoeba-coli",
+"sp": "taenia-solium",
 "img": "img/p101.jpg",
-"st": "營養體"
+"st": "頭節"
 },
 {
 "id": "p102",
-"sp": "entamoeba-histolytica",
+"sp": "taenia-solium",
 "img": "img/p102.jpg",
-"st": "囊體"
+"st": "頭節"
 },
 {
 "id": "p103",
-"sp": "entamoeba-histolytica",
+"sp": "ancylostoma-caninum",
 "img": "img/p103.jpg",
-"st": "囊體"
+"st": ""
 },
 {
 "id": "p104",
-"sp": "entamoeba-histolytica",
+"sp": "ancylostoma-duodenale",
 "img": "img/p104.jpg",
-"st": "營養體"
+"st": ""
 },
 {
 "id": "p105",
-"sp": "entamoeba-histolytica",
+"sp": "ancylostoma-duodenale",
 "img": "img/p105.jpg",
-"st": "營養體"
+"st": ""
 },
 {
 "id": "p106",
-"sp": "giardia-lamblia",
+"sp": "ancylostoma-duodenale",
 "img": "img/p106.jpg",
-"st": "囊體"
+"st": ""
 },
 {
 "id": "p107",
-"sp": "giardia-lamblia",
+"sp": "ancylostoma-duodenale",
 "img": "img/p107.jpg",
-"st": "囊體"
+"st": ""
 },
 {
 "id": "p108",
-"sp": "giardia-lamblia",
+"sp": "ancylostoma-duodenale",
 "img": "img/p108.jpg",
-"st": "營養體"
+"st": ""
 },
 {
 "id": "p109",
-"sp": "leishmania-donovani",
+"sp": "ancylostoma-duodenale",
 "img": "img/p109.jpg",
-"st": "前鞭毛體"
+"st": ""
 },
 {
 "id": "p110",
-"sp": "leishmania-donovani",
+"sp": "ancylostoma-duodenale",
 "img": "img/p110.jpg",
-"st": "前鞭毛體"
+"st": ""
 },
 {
 "id": "p111",
-"sp": "naegleria",
+"sp": "ancylostoma-duodenale",
 "img": "img/p111.jpg",
 "st": ""
 },
 {
 "id": "p112",
-"sp": "plasmodium-falciparum",
+"sp": "angiostrongylus-cantonensis",
 "img": "img/p112.jpg",
 "st": ""
 },
 {
 "id": "p113",
-"sp": "plasmodium-falciparum",
+"sp": "ascaris-lumbricoides",
 "img": "img/p113.jpg",
-"st": ""
+"st": "受精卵"
 },
 {
 "id": "p114",
-"sp": "plasmodium-malariae",
+"sp": "ascaris-lumbricoides",
 "img": "img/p114.jpg",
-"st": ""
+"st": "受精卵"
 },
 {
 "id": "p115",
-"sp": "plasmodium-malariae",
+"sp": "ascaris-lumbricoides",
 "img": "img/p115.jpg",
-"st": ""
+"st": "未受精卵"
 },
 {
 "id": "p116",
-"sp": "plasmodium-ovale",
+"sp": "ascaris-lumbricoides",
 "img": "img/p116.jpg",
-"st": ""
+"st": "未受精卵"
 },
 {
 "id": "p117",
-"sp": "plasmodium-ovale",
+"sp": "brugia-malayi",
 "img": "img/p117.jpg",
 "st": ""
 },
 {
 "id": "p118",
-"sp": "plasmodium-vivax",
+"sp": "brugia-malayi",
 "img": "img/p118.jpg",
 "st": ""
 },
 {
 "id": "p119",
-"sp": "plasmodium-vivax",
+"sp": "brugia-malayi",
 "img": "img/p119.jpg",
 "st": ""
 },
 {
 "id": "p120",
-"sp": "sarcocystis",
+"sp": "capillaria-philippinensis",
 "img": "img/p120.jpg",
-"st": ""
+"st": "蟲卵"
 },
 {
 "id": "p121",
-"sp": "sarcocystis",
+"sp": "capillaria-philippinensis",
 "img": "img/p121.jpg",
-"st": ""
+"st": "蟲卵"
 },
 {
 "id": "p122",
-"sp": "toxoplasma-gondii",
+"sp": "capillaria-philippinensis",
 "img": "img/p122.jpg",
-"st": "囊體"
+"st": "蟲卵"
 },
 {
 "id": "p123",
-"sp": "toxoplasma-gondii",
+"sp": "enterobius-vermicularis",
 "img": "img/p123.jpg",
-"st": "囊體"
+"st": "成蟲"
 },
 {
 "id": "p124",
-"sp": "toxoplasma-gondii",
+"sp": "enterobius-vermicularis",
 "img": "img/p124.jpg",
-"st": "速殖子"
+"st": "成蟲"
 },
 {
 "id": "p125",
-"sp": "trichomonas-vaginalis",
+"sp": "enterobius-vermicularis",
 "img": "img/p125.jpg",
-"st": ""
+"st": "成蟲"
 },
 {
 "id": "p126",
-"sp": "trichomonas-vaginalis",
+"sp": "enterobius-vermicularis",
 "img": "img/p126.jpg",
-"st": ""
+"st": "成蟲"
 },
 {
 "id": "p127",
-"sp": "trypanosoma-brucei",
+"sp": "enterobius-vermicularis",
 "img": "img/p127.jpg",
-"st": ""
+"st": "蟲卵"
 },
 {
 "id": "p128",
-"sp": "trypanosoma-brucei",
+"sp": "enterobius-vermicularis",
 "img": "img/p128.jpg",
-"st": ""
+"st": "蟲卵"
 },
 {
 "id": "p129",
-"sp": "trypanosoma-cruzi",
+"sp": "hookworm-egg",
 "img": "img/p129.jpg",
-"st": ""
+"st": "蟲卵"
 },
 {
 "id": "p130",
-"sp": "iodamoeba-b-tschlii",
+"sp": "hookworm-egg",
 "img": "img/p130.jpg",
-"st": ""
+"st": "蟲卵"
 },
 {
 "id": "p131",
-"sp": "iodamoeba-b-tschlii",
+"sp": "necator-americanus",
 "img": "img/p131.jpg",
 "st": ""
 },
 {
 "id": "p132",
-"sp": "clonorchis-sinensis",
+"sp": "onchocerca-volvulus",
 "img": "img/p132.jpg",
-"st": "成蟲"
+"st": ""
 },
 {
 "id": "p133",
-"sp": "clonorchis-sinensis",
+"sp": "strongyloides-stercoralis",
 "img": "img/p133.jpg",
-"st": "成蟲"
+"st": ""
 },
 {
 "id": "p134",
-"sp": "clonorchis-sinensis",
+"sp": "strongyloides-stercoralis",
 "img": "img/p134.jpg",
-"st": "成蟲"
+"st": ""
 },
 {
 "id": "p135",
-"sp": "clonorchis-sinensis",
+"sp": "strongyloides-stercoralis",
 "img": "img/p135.jpg",
-"st": "成蟲"
+"st": ""
 },
 {
 "id": "p136",
-"sp": "clonorchis-sinensis",
+"sp": "strongyloides-stercoralis",
 "img": "img/p136.jpg",
-"st": "蟲卵"
+"st": "桿狀幼蟲"
 },
 {
 "id": "p137",
-"sp": "clonorchis-sinensis",
+"sp": "strongyloides-stercoralis",
 "img": "img/p137.jpg",
-"st": "蟲卵"
+"st": "桿狀幼蟲"
 },
 {
 "id": "p138",
-"sp": "echinostoma",
+"sp": "strongyloides-stercoralis",
 "img": "img/p138.jpg",
-"st": ""
+"st": "桿狀幼蟲"
 },
 {
 "id": "p139",
-"sp": "echinostoma",
+"sp": "toxocara",
 "img": "img/p139.jpg",
-"st": ""
+"st": "蟲卵"
 },
 {
 "id": "p140",
-"sp": "echinostoma",
+"sp": "toxocara",
 "img": "img/p140.jpg",
-"st": ""
+"st": "蟲卵"
 },
 {
 "id": "p141",
-"sp": "echinostoma",
+"sp": "toxocara",
 "img": "img/p141.jpg",
-"st": ""
+"st": "蟲卵"
 },
 {
 "id": "p142",
-"sp": "echinostoma",
+"sp": "trichinella-spiralis",
 "img": "img/p142.jpg",
-"st": ""
+"st": "幼蟲"
 },
 {
 "id": "p143",
-"sp": "echinostoma",
+"sp": "trichinella-spiralis",
 "img": "img/p143.jpg",
-"st": ""
+"st": "幼蟲"
 },
 {
 "id": "p144",
-"sp": "echinostoma",
+"sp": "trichostrongylus-orientalis",
 "img": "img/p144.jpg",
-"st": ""
+"st": "蟲卵"
 },
 {
 "id": "p145",
-"sp": "echinostoma",
+"sp": "trichuris-trichiura",
 "img": "img/p145.jpg",
-"st": ""
+"st": "成蟲"
 },
 {
 "id": "p146",
-"sp": "fasciola-hepatica",
+"sp": "trichuris-trichiura",
 "img": "img/p146.jpg",
 "st": "成蟲"
 },
 {
 "id": "p147",
-"sp": "fasciola-hepatica",
+"sp": "trichuris-trichiura",
 "img": "img/p147.jpg",
 "st": "蟲卵"
 },
 {
 "id": "p148",
-"sp": "fasciolopsis-buski",
+"sp": "trichuris-trichiura",
 "img": "img/p148.jpg",
-"st": "成蟲"
+"st": "蟲卵"
 },
 {
 "id": "p149",
-"sp": "fasciolopsis-buski",
+"sp": "wuchereria-bancrofti",
 "img": "img/p149.jpg",
-"st": "成蟲"
+"st": ""
 },
 {
 "id": "p150",
-"sp": "fasciolopsis-buski",
+"sp": "wuchereria-bancrofti",
 "img": "img/p150.jpg",
-"st": "成蟲"
+"st": ""
 },
 {
 "id": "p151",
-"sp": "fasciolopsis-buski",
+"sp": "acanthamoeba",
 "img": "img/p151.jpg",
-"st": "成蟲"
+"st": ""
 },
 {
 "id": "p152",
-"sp": "fasciolopsis-buski",
+"sp": "babesia",
 "img": "img/p152.jpg",
-"st": "成蟲"
+"st": ""
 },
 {
 "id": "p153",
-"sp": "fasciolopsis-buski",
+"sp": "balantidium-coli",
 "img": "img/p153.jpg",
-"st": "雷氏幼蟲"
+"st": ""
 },
 {
 "id": "p154",
-"sp": "fasciolopsis-buski",
+"sp": "balantidium-coli",
 "img": "img/p154.jpg",
-"st": "雷氏幼蟲"
+"st": ""
 },
 {
 "id": "p155",
-"sp": "fasciolopsis-buski",
+"sp": "blastocystis-hominis",
 "img": "img/p155.jpg",
-"st": "蟲卵"
+"st": ""
 },
 {
 "id": "p156",
-"sp": "fasciolopsis-buski",
+"sp": "blastocystis-hominis",
 "img": "img/p156.jpg",
-"st": "蟲卵"
+"st": ""
 },
 {
 "id": "p157",
-"sp": "fasciolopsis-buski",
+"sp": "endolimax-nana",
 "img": "img/p157.jpg",
-"st": "蟲卵"
+"st": ""
 },
 {
 "id": "p158",
-"sp": "metagonimus-yokogawai",
+"sp": "endolimax-nana",
 "img": "img/p158.jpg",
 "st": ""
 },
 {
 "id": "p159",
-"sp": "metagonimus-yokogawai",
+"sp": "entamoeba-coli",
 "img": "img/p159.jpg",
-"st": ""
+"st": "囊體"
 },
 {
 "id": "p160",
-"sp": "paragonimus-westermani",
+"sp": "entamoeba-coli",
 "img": "img/p160.jpg",
-"st": "成蟲"
+"st": "營養體"
 },
 {
 "id": "p161",
-"sp": "paragonimus-westermani",
+"sp": "entamoeba-coli",
 "img": "img/p161.jpg",
-"st": "成蟲"
+"st": "營養體"
 },
 {
 "id": "p162",
-"sp": "paragonimus-westermani",
+"sp": "entamoeba-histolytica",
 "img": "img/p162.jpg",
-"st": "蟲卵"
+"st": "囊體"
 },
 {
 "id": "p163",
-"sp": "paragonimus-westermani",
+"sp": "entamoeba-histolytica",
 "img": "img/p163.jpg",
-"st": "蟲卵"
+"st": "囊體"
 },
 {
 "id": "p164",
-"sp": "paragonimus-westermani",
+"sp": "entamoeba-histolytica",
 "img": "img/p164.jpg",
-"st": "囊狀幼蟲"
+"st": "營養體"
 },
 {
 "id": "p165",
-"sp": "paragonimus-westermani",
+"sp": "entamoeba-histolytica",
 "img": "img/p165.jpg",
-"st": "囊狀幼蟲"
+"st": "營養體"
 },
 {
 "id": "p166",
-"sp": "schistosoma-haematobium",
+"sp": "giardia-lamblia",
 "img": "img/p166.jpg",
-"st": "雌蟲"
+"st": "囊體"
 },
 {
 "id": "p167",
-"sp": "schistosoma-haematobium",
+"sp": "giardia-lamblia",
 "img": "img/p167.jpg",
-"st": "雌蟲"
+"st": "囊體"
 },
 {
 "id": "p168",
-"sp": "schistosoma-haematobium",
+"sp": "giardia-lamblia",
 "img": "img/p168.jpg",
-"st": "雄蟲"
+"st": "營養體"
 },
 {
 "id": "p169",
-"sp": "schistosoma-haematobium",
+"sp": "leishmania-donovani",
 "img": "img/p169.jpg",
-"st": "雄蟲"
+"st": "前鞭毛體"
 },
 {
 "id": "p170",
-"sp": "schistosoma-haematobium",
+"sp": "leishmania-donovani",
 "img": "img/p170.jpg",
-"st": "蟲卵"
+"st": "前鞭毛體"
 },
 {
 "id": "p171",
-"sp": "schistosoma-haematobium",
+"sp": "naegleria",
 "img": "img/p171.jpg",
-"st": "蟲卵"
+"st": ""
 },
 {
 "id": "p172",
-"sp": "schistosoma-japonicum",
+"sp": "plasmodium-falciparum",
 "img": "img/p172.jpg",
-"st": "成蟲"
+"st": ""
 },
 {
 "id": "p173",
-"sp": "schistosoma-japonicum",
+"sp": "plasmodium-falciparum",
 "img": "img/p173.jpg",
-"st": "成蟲"
+"st": ""
 },
 {
 "id": "p174",
-"sp": "schistosoma-japonicum",
+"sp": "plasmodium-malariae",
 "img": "img/p174.jpg",
-"st": "成蟲"
+"st": ""
 },
 {
 "id": "p175",
-"sp": "schistosoma-japonicum",
+"sp": "plasmodium-malariae",
 "img": "img/p175.jpg",
-"st": "尾動幼蟲"
+"st": ""
 },
 {
 "id": "p176",
-"sp": "schistosoma-japonicum",
+"sp": "plasmodium-ovale",
 "img": "img/p176.jpg",
-"st": "尾動幼蟲"
+"st": ""
 },
 {
 "id": "p177",
-"sp": "schistosoma-japonicum",
+"sp": "plasmodium-ovale",
 "img": "img/p177.jpg",
-"st": "蟲卵"
+"st": ""
 },
 {
 "id": "p178",
-"sp": "schistosoma-japonicum",
+"sp": "plasmodium-vivax",
 "img": "img/p178.jpg",
-"st": "蟲卵"
+"st": ""
 },
 {
 "id": "p179",
-"sp": "schistosoma-mansoni",
+"sp": "plasmodium-vivax",
 "img": "img/p179.jpg",
-"st": "成蟲"
+"st": ""
 },
 {
 "id": "p180",
-"sp": "schistosoma-mansoni",
+"sp": "sarcocystis",
 "img": "img/p180.jpg",
-"st": "成蟲"
+"st": ""
 },
 {
 "id": "p181",
-"sp": "schistosoma-mansoni",
+"sp": "sarcocystis",
 "img": "img/p181.jpg",
-"st": "成蟲"
+"st": ""
 },
 {
 "id": "p182",
-"sp": "schistosoma-mansoni",
+"sp": "toxoplasma-gondii",
 "img": "img/p182.jpg",
-"st": "成蟲"
+"st": "囊體"
 },
 {
 "id": "p183",
-"sp": "schistosoma-mansoni",
+"sp": "toxoplasma-gondii",
 "img": "img/p183.jpg",
-"st": "蟲卵"
+"st": "囊體"
 },
 {
 "id": "p184",
-"sp": "schistosoma-mansoni",
+"sp": "toxoplasma-gondii",
 "img": "img/p184.jpg",
-"st": "蟲卵"
+"st": "速殖子"
 },
 {
 "id": "p185",
-"sp": "schistosoma-mansoni",
+"sp": "trichomonas-vaginalis",
 "img": "img/p185.jpg",
+"st": ""
+},
+{
+"id": "p186",
+"sp": "trichomonas-vaginalis",
+"img": "img/p186.jpg",
+"st": ""
+},
+{
+"id": "p187",
+"sp": "trypanosoma-brucei",
+"img": "img/p187.jpg",
+"st": ""
+},
+{
+"id": "p188",
+"sp": "trypanosoma-brucei",
+"img": "img/p188.jpg",
+"st": ""
+},
+{
+"id": "p189",
+"sp": "trypanosoma-cruzi",
+"img": "img/p189.jpg",
+"st": ""
+},
+{
+"id": "p190",
+"sp": "iodamoeba-b-tschlii",
+"img": "img/p190.jpg",
+"st": ""
+},
+{
+"id": "p191",
+"sp": "iodamoeba-b-tschlii",
+"img": "img/p191.jpg",
+"st": ""
+},
+{
+"id": "p192",
+"sp": "clonorchis-sinensis",
+"img": "img/p192.jpg",
+"st": "成蟲"
+},
+{
+"id": "p193",
+"sp": "clonorchis-sinensis",
+"img": "img/p193.jpg",
+"st": "成蟲"
+},
+{
+"id": "p194",
+"sp": "clonorchis-sinensis",
+"img": "img/p194.jpg",
+"st": "成蟲"
+},
+{
+"id": "p195",
+"sp": "clonorchis-sinensis",
+"img": "img/p195.jpg",
+"st": "成蟲"
+},
+{
+"id": "p196",
+"sp": "clonorchis-sinensis",
+"img": "img/p196.jpg",
+"st": "蟲卵"
+},
+{
+"id": "p197",
+"sp": "clonorchis-sinensis",
+"img": "img/p197.jpg",
+"st": "蟲卵"
+},
+{
+"id": "p198",
+"sp": "echinostoma",
+"img": "img/p198.jpg",
+"st": ""
+},
+{
+"id": "p199",
+"sp": "echinostoma",
+"img": "img/p199.jpg",
+"st": ""
+},
+{
+"id": "p200",
+"sp": "echinostoma",
+"img": "img/p200.jpg",
+"st": ""
+},
+{
+"id": "p201",
+"sp": "echinostoma",
+"img": "img/p201.jpg",
+"st": ""
+},
+{
+"id": "p202",
+"sp": "echinostoma",
+"img": "img/p202.jpg",
+"st": ""
+},
+{
+"id": "p203",
+"sp": "echinostoma",
+"img": "img/p203.jpg",
+"st": ""
+},
+{
+"id": "p204",
+"sp": "echinostoma",
+"img": "img/p204.jpg",
+"st": ""
+},
+{
+"id": "p205",
+"sp": "echinostoma",
+"img": "img/p205.jpg",
+"st": ""
+},
+{
+"id": "p206",
+"sp": "fasciola-hepatica",
+"img": "img/p206.jpg",
+"st": "成蟲"
+},
+{
+"id": "p207",
+"sp": "fasciola-hepatica",
+"img": "img/p207.jpg",
+"st": "蟲卵"
+},
+{
+"id": "p208",
+"sp": "fasciolopsis-buski",
+"img": "img/p208.jpg",
+"st": "成蟲"
+},
+{
+"id": "p209",
+"sp": "fasciolopsis-buski",
+"img": "img/p209.jpg",
+"st": "成蟲"
+},
+{
+"id": "p210",
+"sp": "fasciolopsis-buski",
+"img": "img/p210.jpg",
+"st": "成蟲"
+},
+{
+"id": "p211",
+"sp": "fasciolopsis-buski",
+"img": "img/p211.jpg",
+"st": "成蟲"
+},
+{
+"id": "p212",
+"sp": "fasciolopsis-buski",
+"img": "img/p212.jpg",
+"st": "成蟲"
+},
+{
+"id": "p213",
+"sp": "fasciolopsis-buski",
+"img": "img/p213.jpg",
+"st": "雷氏幼蟲"
+},
+{
+"id": "p214",
+"sp": "fasciolopsis-buski",
+"img": "img/p214.jpg",
+"st": "雷氏幼蟲"
+},
+{
+"id": "p215",
+"sp": "fasciolopsis-buski",
+"img": "img/p215.jpg",
+"st": "蟲卵"
+},
+{
+"id": "p216",
+"sp": "fasciolopsis-buski",
+"img": "img/p216.jpg",
+"st": "蟲卵"
+},
+{
+"id": "p217",
+"sp": "fasciolopsis-buski",
+"img": "img/p217.jpg",
+"st": "蟲卵"
+},
+{
+"id": "p218",
+"sp": "metagonimus-yokogawai",
+"img": "img/p218.jpg",
+"st": ""
+},
+{
+"id": "p219",
+"sp": "metagonimus-yokogawai",
+"img": "img/p219.jpg",
+"st": ""
+},
+{
+"id": "p220",
+"sp": "paragonimus-westermani",
+"img": "img/p220.jpg",
+"st": "成蟲"
+},
+{
+"id": "p221",
+"sp": "paragonimus-westermani",
+"img": "img/p221.jpg",
+"st": "成蟲"
+},
+{
+"id": "p222",
+"sp": "paragonimus-westermani",
+"img": "img/p222.jpg",
+"st": "蟲卵"
+},
+{
+"id": "p223",
+"sp": "paragonimus-westermani",
+"img": "img/p223.jpg",
+"st": "蟲卵"
+},
+{
+"id": "p224",
+"sp": "paragonimus-westermani",
+"img": "img/p224.jpg",
+"st": "囊狀幼蟲"
+},
+{
+"id": "p225",
+"sp": "paragonimus-westermani",
+"img": "img/p225.jpg",
+"st": "囊狀幼蟲"
+},
+{
+"id": "p226",
+"sp": "schistosoma-haematobium",
+"img": "img/p226.jpg",
+"st": "雌蟲"
+},
+{
+"id": "p227",
+"sp": "schistosoma-haematobium",
+"img": "img/p227.jpg",
+"st": "雌蟲"
+},
+{
+"id": "p228",
+"sp": "schistosoma-haematobium",
+"img": "img/p228.jpg",
+"st": "雄蟲"
+},
+{
+"id": "p229",
+"sp": "schistosoma-haematobium",
+"img": "img/p229.jpg",
+"st": "雄蟲"
+},
+{
+"id": "p230",
+"sp": "schistosoma-haematobium",
+"img": "img/p230.jpg",
+"st": "蟲卵"
+},
+{
+"id": "p231",
+"sp": "schistosoma-haematobium",
+"img": "img/p231.jpg",
+"st": "蟲卵"
+},
+{
+"id": "p232",
+"sp": "schistosoma-japonicum",
+"img": "img/p232.jpg",
+"st": "成蟲"
+},
+{
+"id": "p233",
+"sp": "schistosoma-japonicum",
+"img": "img/p233.jpg",
+"st": "成蟲"
+},
+{
+"id": "p234",
+"sp": "schistosoma-japonicum",
+"img": "img/p234.jpg",
+"st": "成蟲"
+},
+{
+"id": "p235",
+"sp": "schistosoma-japonicum",
+"img": "img/p235.jpg",
+"st": "尾動幼蟲"
+},
+{
+"id": "p236",
+"sp": "schistosoma-japonicum",
+"img": "img/p236.jpg",
+"st": "尾動幼蟲"
+},
+{
+"id": "p237",
+"sp": "schistosoma-japonicum",
+"img": "img/p237.jpg",
+"st": "蟲卵"
+},
+{
+"id": "p238",
+"sp": "schistosoma-japonicum",
+"img": "img/p238.jpg",
+"st": "蟲卵"
+},
+{
+"id": "p239",
+"sp": "schistosoma-mansoni",
+"img": "img/p239.jpg",
+"st": "成蟲"
+},
+{
+"id": "p240",
+"sp": "schistosoma-mansoni",
+"img": "img/p240.jpg",
+"st": "成蟲"
+},
+{
+"id": "p241",
+"sp": "schistosoma-mansoni",
+"img": "img/p241.jpg",
+"st": "成蟲"
+},
+{
+"id": "p242",
+"sp": "schistosoma-mansoni",
+"img": "img/p242.jpg",
+"st": "成蟲"
+},
+{
+"id": "p243",
+"sp": "schistosoma-mansoni",
+"img": "img/p243.jpg",
+"st": "蟲卵"
+},
+{
+"id": "p244",
+"sp": "schistosoma-mansoni",
+"img": "img/p244.jpg",
+"st": "蟲卵"
+},
+{
+"id": "p245",
+"sp": "schistosoma-mansoni",
+"img": "img/p245.jpg",
 "st": "蟲卵"
 }
 ]
