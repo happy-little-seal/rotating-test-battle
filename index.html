@@ -99,7 +99,10 @@ main{max-width:760px;margin:0 auto;padding:16px 16px 80px}
   </div>
   <div class="box">
     <h2>和機器人對戰</h2>
-    <p class="meta" style="margin:0 0 12px">機器人會挑你最常錯的蟲來考你。</p>
+    <p class="meta" style="margin:0 0 12px">機器人會挑你最常錯的題目來考你。</p>
+    <p class="lbl">難度</p>
+    <div class="chips" id="bdiff"></div>
+    <p class="meta" id="bdesc" style="margin:8px 0 12px"></p>
     <button class="btn wide" id="go-bot">開打</button>
   </div>
   <div class="box">
@@ -402,9 +405,16 @@ function leaveAll(){stopTimers();if(B&&B.mode!=='bot'&&NET.r){NET.r.leave().catc
 $('quit').onclick=()=>{if(B&&!B.over&&B.mode!=='bot'&&NET.r)NET.r.presence({quit:true}).catch(()=>{});leaveAll()};
 
 /* ---------- 機器人：專出你常錯的蟲，自己照自己的速度答 ---------- */
-function startBot(){if(!pool().length)return toast('這個範圍沒有題目');startBattle({mode:'bot',on:'機器人',oc:(ST.char+1+Math.floor(Math.random()*4))%5,qs:pickWeak(QN)});askQ(0);botNext()}
-function botNext(){botT=setTimeout(()=>{if(!B||B.over||B.mode!=='bot')return;const r=Math.random(),s=r<.6?1:r<.8?.5:0;B.oi++;apply(resolveHit(B.hp,B.last,1,s,Date.now()));botNext()},5000+Math.random()*10000)}
+function startBot(){if(!pool().length)return toast('這個範圍沒有題目');startBattle({mode:'bot',on:'機器人（'+botLv().n+'）',oc:(ST.char+1+Math.floor(Math.random()*4))%5,qs:pickWeak(QN)});askQ(0);botNext()}
+function botNext(){const L=botLv();botT=setTimeout(()=>{if(!B||B.over||B.mode!=='bot')return;const r=Math.random(),s=r<L.p[0]?1:r<L.p[0]+L.p[1]?.5:0;B.oi++;apply(resolveHit(B.hp,B.last,1,s,Date.now()));botNext()},(L.t[0]+Math.random()*(L.t[1]-L.t[0]))*1000)}
 $('go-bot').onclick=startBot;
+/* 機器人難度：t＝每題花幾秒（最短～最長），p＝[完全答對, 拼字差一點] 的機率，其餘是答錯 */
+const BOT=[{k:'easy',n:'簡單',t:[14,24],p:[.35,.2]},{k:'mid',n:'普通',t:[9,18],p:[.5,.2]},{k:'hard',n:'困難',t:[5,13],p:[.65,.2]},{k:'boss',n:'魔王',t:[3,8],p:[.85,.1]}];
+const botLv=()=>BOT.find(x=>x.k===ST.bd)||BOT[1];
+function drawBot(){const L=botLv();$('bdiff').innerHTML=BOT.map(x=>`<button class="chip" data-b="${x.k}" aria-pressed="${x===L}">${x.n}</button>`).join('');
+  $('bdesc').textContent=`大約每 ${L.t[0]}–${L.t[1]} 秒答一題；完全答對 ${Math.round(L.p[0]*100)}%、拼字差一點 ${Math.round(L.p[1]*100)}%、答錯 ${Math.round((1-L.p[0]-L.p[1])*100)}%。`}
+$('bdiff').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;ST.bd=b.dataset.b;save();drawBot()};
+drawBot();
 
 /* ---------- 線上房間（房主算血量，兩邊各答各的） ---------- */
 const NET={room:null,r:null,code:'',role:''};
