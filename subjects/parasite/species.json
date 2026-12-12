@@ -1,0 +1,574 @@
+[
+{
+"k": "diphyllobothrium-latum",
+"ans": "Diphyllobothrium latum",
+"acc": [],
+"zh": "闊節裂頭絛蟲",
+"cat": "ces",
+"id": [
+"卵有卵蓋，對面一端常有小突起",
+"節片中央子宮呈玫瑰花狀；頭節是 2 條吸溝"
+]
+},
+{
+"k": "dipylidium-caninum",
+"ans": "Dipylidium caninum",
+"acc": [],
+"zh": "犬複孔絛蟲",
+"cat": "ces",
+"id": [
+"卵一小包一小包裝在卵囊裡，像葡萄串",
+"節片像小黃瓜籽，兩側各一個生殖孔"
+]
+},
+{
+"k": "echinococcus-granulosus",
+"ans": "Echinococcus granulosus",
+"acc": [],
+"zh": "細粒棘球絛蟲",
+"cat": "ces",
+"id": [
+"成蟲只有 3–4 節，最後一節特別大",
+"在人體形成單一大囊（囊型包蟲病）"
+]
+},
+{
+"k": "echinococcus-multilocularis",
+"ans": "Echinococcus multilocularis",
+"acc": [],
+"zh": "多房棘球絛蟲",
+"cat": "ces",
+"id": [
+"受孕節子宮像袋子、沒有側囊",
+"在人體長成很多小房、會浸潤（泡型包蟲病）"
+]
+},
+{
+"k": "hymenolepis-diminuta",
+"ans": "Hymenolepis diminuta",
+"acc": [],
+"zh": "縮小包膜絛蟲",
+"cat": "ces",
+"id": [
+"卵：比較大、圓（像圓荷包蛋），沒有極絲"
+]
+},
+{
+"k": "hymenolepis-nana",
+"ans": "Hymenolepis nana",
+"acc": [],
+"zh": "短小包膜絛蟲",
+"cat": "ces",
+"id": [
+"卵：比較小、橢圓（像橢圓荷包蛋），有極絲"
+]
+},
+{
+"k": "spirometra-mansonoides",
+"ans": "Spirometra mansonoides",
+"acc": [
+"Spirometra",
+"Spirometra erinaceieuropaei",
+"Sparganum mansoni"
+],
+"zh": "曼氏裂頭絛蟲",
+"cat": "ces",
+"id": [
+"卵兩端較尖、左右不對稱",
+"節片子宮一圈一圈螺旋狀；人體多見裂頭蚴"
+]
+},
+{
+"k": "taenia-saginata",
+"ans": "Taenia saginata",
+"acc": [],
+"zh": "牛肉絛蟲",
+"cat": "ces",
+"id": [
+"頭節 4 個大吸盤，平頭沒有額嘴也沒有鉤",
+"受孕節片子宮每側 15–30 條分支"
+]
+},
+{
+"k": "taenia-solium",
+"ans": "Taenia solium",
+"acc": [],
+"zh": "豬肉絛蟲",
+"cat": "ces",
+"id": [
+"頭節 4 吸盤＋額嘴，兩圈大小鉤",
+"受孕節片子宮每側 7–13 條分支"
+]
+},
+{
+"k": "taenia",
+"ans": "Taenia",
+"acc": [
+"Taenia solium",
+"Taenia saginata"
+],
+"zh": "帶絛蟲卵",
+"cat": "ces",
+"id": [
+"卵：圓形，厚厚的胚膜有放射狀條紋，裡面是六鉤幼蟲"
+]
+},
+{
+"k": "ancylostoma-caninum",
+"ans": "Ancylostoma caninum",
+"acc": [],
+"zh": "犬鉤蟲",
+"cat": "nem",
+"id": []
+},
+{
+"k": "ancylostoma-duodenale",
+"ans": "Ancylostoma duodenale",
+"acc": [],
+"zh": "十二指腸鉤蟲",
+"cat": "nem",
+"id": []
+},
+{
+"k": "angiostrongylus-cantonensis",
+"ans": "Angiostrongylus cantonensis",
+"acc": [],
+"zh": "廣東住血線蟲",
+"cat": "nem",
+"id": [
+"靠非洲大蝸牛、福壽螺傳播，引起嗜酸性腦膜炎"
+]
+},
+{
+"k": "ascaris-lumbricoides",
+"ans": "Ascaris lumbricoides",
+"acc": [],
+"zh": "人蛔蟲",
+"cat": "nem",
+"id": [
+"卵：厚殼，外層波浪凹凸的蛋白膜，棕色"
+]
+},
+{
+"k": "brugia-malayi",
+"ans": "Brugia malayi",
+"acc": [],
+"zh": "馬來絲蟲",
+"cat": "nem",
+"id": [
+"微絲蟲有鞘，尾端有 2 顆分開的核，扭來扭去"
+]
+},
+{
+"k": "capillaria-philippinensis",
+"ans": "Capillaria philippinensis",
+"acc": [],
+"zh": "菲律賓毛細線蟲",
+"cat": "nem",
+"id": [
+"卵：像花生，殼有條紋，兩端卵塞平平不突出"
+]
+},
+{
+"k": "enterobius-vermicularis",
+"ans": "Enterobius vermicularis",
+"acc": [],
+"zh": "蟯蟲",
+"cat": "nem",
+"id": [
+"卵：一邊平一邊凸（像字母 D），裡面有一條幼蟲"
+]
+},
+{
+"k": "hookworm-egg",
+"ans": "Hookworm egg",
+"acc": [
+"Hookworm"
+],
+"zh": "鉤蟲卵",
+"cat": "nem",
+"id": [
+"卵：薄殼透明，裡面 4–8 個細胞，胚和殼之間有空隙"
+]
+},
+{
+"k": "necator-americanus",
+"ans": "Necator americanus",
+"acc": [],
+"zh": "美洲鉤蟲",
+"cat": "nem",
+"id": []
+},
+{
+"k": "onchocerca-volvulus",
+"ans": "Onchocerca volvulus",
+"acc": [],
+"zh": "蟠尾絲蟲",
+"cat": "nem",
+"id": [
+"微絲蟲沒有鞘，在皮膚裡、不在血液"
+]
+},
+{
+"k": "strongyloides-stercoralis",
+"ans": "Strongyloides stercoralis",
+"acc": [],
+"zh": "糞小桿線蟲",
+"cat": "nem",
+"id": [
+"糞便裡看到的是桿狀幼蟲：口囊短、生殖原基大",
+"絲狀幼蟲尾巴分叉"
+]
+},
+{
+"k": "toxocara",
+"ans": "Toxocara",
+"acc": [
+"Toxocara canis",
+"Toxocara cati"
+],
+"zh": "犬貓蛔蟲",
+"cat": "nem",
+"id": [
+"卵：厚殼，表面一格一格像高爾夫球；只在狗貓糞便"
+]
+},
+{
+"k": "trichinella-spiralis",
+"ans": "Trichinella spiralis",
+"acc": [],
+"zh": "旋毛蟲",
+"cat": "nem",
+"id": []
+},
+{
+"k": "trichostrongylus-orientalis",
+"ans": "Trichostrongylus orientalis",
+"acc": [],
+"zh": "東方毛圓線蟲",
+"cat": "nem",
+"id": [
+"卵：像鉤蟲卵但更大更長、一端尖、細胞更多"
+]
+},
+{
+"k": "trichuris-trichiura",
+"ans": "Trichuris trichiura",
+"acc": [],
+"zh": "鞭蟲",
+"cat": "nem",
+"id": [
+"卵：酒桶狀（像檸檬），兩端卵塞尖尖突出"
+]
+},
+{
+"k": "wuchereria-bancrofti",
+"ans": "Wuchereria bancrofti",
+"acc": [],
+"zh": "班氏絲蟲",
+"cat": "nem",
+"id": [
+"微絲蟲有鞘，尾端沒有核，弧度平順"
+]
+},
+{
+"k": "acanthamoeba",
+"ans": "Acanthamoeba",
+"acc": [
+"Acanthamoeba castellanii"
+],
+"zh": "棘阿米巴",
+"cat": "pro",
+"id": []
+},
+{
+"k": "babesia",
+"ans": "Babesia",
+"acc": [
+"Babesia microti"
+],
+"zh": "焦蟲",
+"cat": "pro",
+"id": []
+},
+{
+"k": "balantidium-coli",
+"ans": "Balantidium coli",
+"acc": [],
+"zh": "大腸纖毛蟲",
+"cat": "pro",
+"id": [
+"全身纖毛，裡面一個腎形大核；人體最大的原蟲"
+]
+},
+{
+"k": "blastocystis-hominis",
+"ans": "Blastocystis hominis",
+"acc": [],
+"zh": "人芽囊原蟲",
+"cat": "pro",
+"id": []
+},
+{
+"k": "endolimax-nana",
+"ans": "Endolimax nana",
+"acc": [],
+"zh": "微小阿米巴",
+"cat": "pro",
+"id": [
+"很小（5–10 µm），1–4 核，核仁像一顆大墨點"
+]
+},
+{
+"k": "entamoeba-coli",
+"ans": "Entamoeba coli",
+"acc": [],
+"zh": "大腸阿米巴",
+"cat": "pro",
+"id": [
+"囊體最多 8 個核，核仁偏一邊、邊緣染色質不均"
+]
+},
+{
+"k": "entamoeba-histolytica",
+"ans": "Entamoeba histolytica",
+"acc": [],
+"zh": "痢疾阿米巴",
+"cat": "pro",
+"id": [
+"囊體 1–4 個核，核仁在正中央、邊緣染色質均勻",
+"營養體會吞紅血球"
+]
+},
+{
+"k": "giardia-lamblia",
+"ans": "Giardia lamblia",
+"acc": [
+"Giardia intestinalis",
+"Giardia duodenalis"
+],
+"zh": "梨形鞭毛蟲",
+"cat": "pro",
+"id": [
+"營養體像一張梨形的臉：兩個核像眼睛，有吸盤和鞭毛"
+]
+},
+{
+"k": "leishmania-donovani",
+"ans": "Leishmania donovani",
+"acc": [
+"Leishmania"
+],
+"zh": "杜氏利什曼原蟲",
+"cat": "pro",
+"id": [
+"巨噬細胞裡擠滿無鞭毛體，每隻有「一點＋一小槓」"
+]
+},
+{
+"k": "naegleria",
+"ans": "Naegleria",
+"acc": [
+"Naegleria fowleri"
+],
+"zh": "耐格里阿米巴",
+"cat": "pro",
+"id": []
+},
+{
+"k": "plasmodium-falciparum",
+"ans": "Plasmodium falciparum",
+"acc": [],
+"zh": "惡性瘧原蟲",
+"cat": "pro",
+"id": [
+"紅血球大小正常，小環、雙核點、多重感染",
+"配子體是香蕉形"
+]
+},
+{
+"k": "plasmodium-malariae",
+"ans": "Plasmodium malariae",
+"acc": [],
+"zh": "三日瘧原蟲",
+"cat": "pro",
+"id": [
+"紅血球不變或變小，帶狀體、籃狀體",
+"分裂體排成玫瑰花狀（6–12 個）"
+]
+},
+{
+"k": "plasmodium-ovale",
+"ans": "Plasmodium ovale",
+"acc": [],
+"zh": "卵形瘧原蟲",
+"cat": "pro",
+"id": [
+"紅血球變大、變成卵圓形、邊緣鋸齒狀，有薛氏點"
+]
+},
+{
+"k": "plasmodium-vivax",
+"ans": "Plasmodium vivax",
+"acc": [],
+"zh": "間日瘧原蟲",
+"cat": "pro",
+"id": [
+"紅血球變大變淡、有薛氏點",
+"營養體呈阿米巴樣，分裂體 12–24 個"
+]
+},
+{
+"k": "sarcocystis",
+"ans": "Sarcocystis",
+"acc": [],
+"zh": "肉孢子蟲",
+"cat": "pro",
+"id": []
+},
+{
+"k": "toxoplasma-gondii",
+"ans": "Toxoplasma gondii",
+"acc": [],
+"zh": "弓形蟲",
+"cat": "pro",
+"id": [
+"紅血球外、比較小的半月形速殖子，核在中央"
+]
+},
+{
+"k": "trichomonas-vaginalis",
+"ans": "Trichomonas vaginalis",
+"acc": [],
+"zh": "陰道滴蟲",
+"cat": "pro",
+"id": []
+},
+{
+"k": "trypanosoma-brucei",
+"ans": "Trypanosoma brucei",
+"acc": [
+"Trypanosoma brucei gambiense",
+"Trypanosoma brucei rhodesiense"
+],
+"zh": "布氏錐蟲",
+"cat": "pro",
+"id": [
+"血液中細長波浪形，波動膜明顯",
+"動基體很小、在尾端"
+]
+},
+{
+"k": "trypanosoma-cruzi",
+"ans": "Trypanosoma cruzi",
+"acc": [],
+"zh": "枯西氏錐蟲",
+"cat": "pro",
+"id": [
+"常彎成 C／U 形，動基體又大又圓把尾端撐鼓"
+]
+},
+{
+"k": "iodamoeba-b-tschlii",
+"ans": "Iodamoeba bütschlii",
+"acc": [
+"Iodamoeba buetschlii",
+"Iodamoeba butschlii"
+],
+"zh": "布氏嗜碘阿米巴",
+"cat": "pro",
+"id": [
+"單核、大核仁、沒有邊緣染色質，旁邊一大塊肝醣泡"
+]
+},
+{
+"k": "clonorchis-sinensis",
+"ans": "Clonorchis sinensis",
+"acc": [],
+"zh": "中華肝吸蟲",
+"cat": "tre",
+"id": [
+"卵：很小的電燈泡形，肩峰明顯，尾端有一個小突起（knob）"
+]
+},
+{
+"k": "echinostoma",
+"ans": "Echinostoma",
+"acc": [],
+"zh": "棘口吸蟲",
+"cat": "tre",
+"id": [
+"卵 80–116 µm，像薑片蟲卵但小一號，卵蓋對面殼稍厚"
+]
+},
+{
+"k": "fasciola-hepatica",
+"ans": "Fasciola hepatica",
+"acc": [],
+"zh": "肝蛭",
+"cat": "tre",
+"id": [
+"成蟲前端有頭錐（像肩膀），腸管分支，體表有鱗狀皮棘"
+]
+},
+{
+"k": "fasciolopsis-buski",
+"ans": "Fasciolopsis buski",
+"acc": [],
+"zh": "薑片蟲",
+"cat": "tre",
+"id": [
+"成蟲沒有頭錐、腸管不分支，腹吸盤比口吸盤大 4–6 倍"
+]
+},
+{
+"k": "metagonimus-yokogawai",
+"ans": "Metagonimus yokogawai",
+"acc": [],
+"zh": "橫川吸蟲",
+"cat": "tre",
+"id": [
+"成蟲沒有生殖吸盤，腹吸盤偏右、睪丸斜斜排列"
+]
+},
+{
+"k": "paragonimus-westermani",
+"ans": "Paragonimus westermani",
+"acc": [],
+"zh": "衛氏肺吸蟲",
+"cat": "tre",
+"id": [
+"卵：金褐色，卵蓋大而扁平、有肩，對面那端殼增厚"
+]
+},
+{
+"k": "schistosoma-haematobium",
+"ans": "Schistosoma haematobium",
+"acc": [],
+"zh": "埃及血吸蟲",
+"cat": "tre",
+"id": [
+"卵：紡錘形，刺長在尾端，在尿液找到"
+]
+},
+{
+"k": "schistosoma-japonicum",
+"ans": "Schistosoma japonicum",
+"acc": [],
+"zh": "日本血吸蟲",
+"cat": "tre",
+"id": [
+"卵：圓卵形、沒有明顯的刺，中間一團、旁邊很乾淨"
+]
+},
+{
+"k": "schistosoma-mansoni",
+"ans": "Schistosoma mansoni",
+"acc": [],
+"zh": "曼氏血吸蟲",
+"cat": "tre",
+"id": [
+"卵：長橢圓，有明顯的側刺，在糞便找到"
+]
+}
+]

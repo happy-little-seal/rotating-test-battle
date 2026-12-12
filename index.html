@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>實驗課跑考對戰</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Source+Serif+4:ital,opsz,wght@1,8..60,600&display=swap" rel="stylesheet">
+<style>
+/* IDEA: two fighters on either side of a microscope field; the specimen sits in the round black field, the answer is typed below.
+   COLOUR: sunny yolk yellow band, black microscope field, heart red for damage, teal for hits. TYPE: Noto Sans TC 900 + Source Serif 4 italic for binomials. */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#16130c);--card:light-dark(#fff,#221d12);--ink:light-dark(#1d1606,#f4eedf);--mute:light-dark(#6b604a,#b3a888);--line:light-dark(#eadfc4,#3a3220);
+--yel:#ffcf33;--yink:#1d1606;--red:#e5384f;--red2:light-dark(#fde4e7,#3d1820);--ok:light-dark(#0b7d72,#3fd1bf);--ok2:light-dark(#dcf4f0,#123430);--half:light-dark(#a86b00,#ffc04d);--half2:light-dark(#fff1d0,#3a2c0c);--field:#0a0907}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hide{display:none!important}
+.sci{font:600 1em/1.2 "Source Serif 4",Georgia,serif;font-style:italic}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.band{background:var(--yel);color:var(--yink)}
+.top{max-width:760px;margin:0 auto;padding:14px 16px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top b{font-weight:900;font-size:17px}
+.top span{font-size:13px;font-weight:700;opacity:.75}
+.hero{max-width:760px;margin:0 auto;padding:8px 16px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.hero h1{grid-column:1/-1;margin:6px 0 2px;font-weight:900;font-size:clamp(32px,8vw,48px);line-height:1.05}
+.hero p{grid-column:1/-1;margin:0 0 10px;font-weight:700}
+.scope{width:clamp(120px,34vw,200px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#2a261b 0 38%,var(--field) 70%);border:10px solid var(--yink);display:grid;place-items:center;color:#f7e9b8;text-align:center;font-size:13px;padding:18px;box-shadow:inset 0 0 0 3px #3b3420}
+.scope i{display:block;font:600 18px/1.2 "Source Serif 4",serif;color:#fff}
+.hero .spr{width:min(100%,130px);justify-self:center}
+.hero .spr.r{transform:scaleX(-1)}
+</style>
+<header class="band">
+  <div class="top"><b>實驗課跑考對戰</b><span id="sync">進度存在這個瀏覽器</span></div>
+  <div class="hero" id="hero">
+    <h1>看照片，打答案，打對就攻擊</h1>
+    <p>每人 10 顆心，各答各的：答對打對手 1 顆、拼字差一點打半顆、答錯扣自己半顆；2 秒內互打就抵銷。</p>
+    <div id="hero-l"></div>
+    <div class="scope"><div><i>跑台練習</i>選科目、開房、對戰</div></div>
+    <div id="hero-r"></div>
+  </div>
+</header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:16px 16px 80px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.box h2{margin:0 0 10px;font-size:20px;line-height:1.3;font-weight:900}
+.lbl{font-size:14px;color:var(--mute);font-weight:700;margin:0 0 6px}
+.txt{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;font-size:16px;min-height:46px}
+.chars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ch{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:700;min-height:44px}
+.ch .spr{width:100%;max-width:70px}
+.ch[aria-pressed=true]{border-color:var(--yink);background:var(--yel);color:var(--yink)}
+:root[data-theme=dark] .ch[aria-pressed=true]{border-color:var(--yel)}
+.ch:disabled{opacity:.55;cursor:not-allowed}
+.ch:disabled .spr{filter:grayscale(1) brightness(.6)}
+.ch small{font-size:12px;color:var(--mute);font-weight:500}
+.ch[aria-pressed=true] small{color:var(--yink)}
+.meta{font-size:14px;color:var(--mute);margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;min-height:44px;font-weight:700;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip span{font-weight:500;opacity:.7;font-size:13px}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:52px;font-weight:900;font-size:17px;background:var(--yel);color:var(--yink)}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.ghost{background:none;border:2px solid var(--line);color:var(--ink);font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>.txt{flex:1 1 140px}
+.wide{width:100%}
+.code{font:900 40px/1 "Noto Sans TC",sans-serif;letter-spacing:.08em}
+.plist{list-style:none;padding:0;margin:10px 0}
+.plist li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-weight:700}
+.plist .spr{width:40px}
+.plist em{font-style:normal;font-size:13px;color:var(--mute);font-weight:500;margin-left:auto}
+</style>
+<main>
+<section id="home">
+  <div class="box">
+    <p class="lbl"><label for="name">你的名字</label></p>
+    <input class="txt" id="name" maxlength="12" autocomplete="off" placeholder="同學">
+    <p class="lbl" style="margin-top:14px">選擇對戰角色</p>
+    <div class="chars" id="chars"></div>
+    <p class="meta" id="unlock"></p>
+  </div>
+  <div class="box">
+    <p class="lbl">科目</p>
+    <div class="chips" id="subs" style="margin-bottom:14px"></div>
+    <p class="lbl">出題範圍</p>
+    <div class="chips" id="cats"></div>
+    <p class="meta" id="bank"></p>
+  </div>
+  <div class="box">
+    <h2>和機器人對戰</h2>
+    <p class="meta" style="margin:0 0 12px">機器人會挑你最常錯的蟲來考你。</p>
+    <button class="btn wide" id="go-bot">開打</button>
+  </div>
+  <div class="box">
+    <h2>和同學線上對戰</h2>
+    <div id="on-off" class="meta" style="margin:0">正在連線…</div>
+    <div id="on-ok" class="hide">
+      <button class="btn dark wide" id="go-host">開房間</button>
+      <p class="lbl" style="margin-top:14px"><label for="code-in">或輸入同學給你的房號</label></p>
+      <div class="row"><input class="txt" id="code-in" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 位數房號"><button class="btn ghost" id="go-join">加入</button></div>
+    </div>
+    <p class="meta">把這個網址傳給同學，你按「開房間」後把房號唸給他，他輸入房號就能對戰，不用登入。少數學校或公司網路會擋點對點連線。</p>
+  </div>
+</section>
+
+<section id="lobby" class="hide">
+  <div class="box">
+    <p class="lbl">房號（唸給同學聽）</p>
+    <div class="code" id="lob-code"></div>
+    <ul class="plist" id="lob-list"></ul>
+    <p class="meta" id="lob-msg"></p>
+    <div class="row" style="margin-top:12px"><button class="btn ghost" id="lob-leave">離開</button><button class="btn" id="lob-start" style="flex:1">開始對戰</button></div>
+  </div>
+</section>
+</main>
+
+<style>
+#battle{max-width:760px;margin:0 auto;padding:12px 16px 60px}
+.hud{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;background:var(--yel);color:var(--yink);border-radius:18px;padding:10px 12px}
+.who{display:flex;align-items:center;gap:8px}
+.who.r{flex-direction:row-reverse;text-align:right}
+.who .spr{width:52px;flex:none}
+.who.r .spr{transform:scaleX(-1)}
+.who b{display:block;font-weight:900;font-size:15px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs{font-weight:900;font-size:13px;text-align:center}
+.vs span{display:block;font-size:22px}
+.hts{display:flex;gap:2px;margin-top:3px}.who.r .hts{justify-content:flex-end}
+.ht{width:14px;height:13px;background:linear-gradient(90deg,var(--red) calc(var(--f)*100%),rgba(29,22,6,.2) 0);-webkit-mask:var(--hm) center/contain no-repeat;mask:var(--hm) center/contain no-repeat;--hm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5 10.3 20C4.2 14.5 0 10.7 0 6.1 0 2.4 2.9-.4 6.6-.4c2.1 0 4.1 1 5.4 2.5C13.3.6 15.3-.4 17.4-.4 21.1-.4 24 2.4 24 6.1c0 4.6-4.2 8.4-10.3 13.9z'/%3E%3C/svg%3E")}
+.arena{position:relative;margin-top:10px;height:clamp(118px,30vw,160px);border-radius:18px;border:3px solid var(--ink);overflow:hidden;background:radial-gradient(ellipse 70% 38% at 50% 100%,#4a4029 0 60%,transparent 61%),linear-gradient(#100d08,#2a2416)}
+.avs{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font:900 34px/1 "Noto Sans TC",sans-serif;color:#ffcf33;opacity:.22;letter-spacing:.05em}
+.f{position:absolute;bottom:12px;width:clamp(72px,21vw,116px);transform-origin:50% 100%;z-index:1}
+.f.l{left:9%}.f.r{right:9%}
+.f img.spr{width:100%;display:block;animation:bob 1.8s ease-in-out infinite}
+.f.r img.spr{transform:scaleX(-1);animation-name:bobr}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes bobr{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(-1) translateY(-6px)}}
+.bolt{position:absolute;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,#ffcf33 42%,rgba(255,207,51,0) 70%);box-shadow:0 0 22px 8px rgba(255,207,51,.65);pointer-events:none;z-index:2}
+.bolt.half{width:22px;height:22px;background:radial-gradient(circle,#fff 0 22%,#ffa94d 45%,rgba(255,169,77,0) 70%);box-shadow:0 0 14px 5px rgba(255,169,77,.6)}
+.spark{position:absolute;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:2}
+.pop{position:absolute;z-index:3;font:900 32px/1 "Noto Sans TC",sans-serif;color:#ff4d63;-webkit-text-stroke:3px #1d1606;paint-order:stroke fill;pointer-events:none;white-space:nowrap}
+.pop.half{color:#ffb020}.pop.q{color:#fff;font-size:28px}
+.arena{position:sticky;top:0;z-index:5;height:clamp(160px,42vw,200px)}
+.arena .hud{position:absolute;top:8px;left:10px;right:10px;background:none;color:#fff;padding:0;border-radius:0;z-index:4}
+.arena .who .spr{display:none}
+.arena .who b{color:#fff}
+.prog{display:block;font-size:12px;color:#d9cfae;margin-top:2px}
+.arena .hts{flex-wrap:wrap;max-width:150px}
+.arena .vs{color:#ffcf33;opacity:.8}.arena .vs span{display:none}
+.arena .ht{background:linear-gradient(90deg,#ff4d63 calc(var(--f)*100%),rgba(255,255,255,.22) 0)}
+.f{width:clamp(66px,19vw,104px)}
+.pop.say{font-size:14px;color:#1d1606;background:#fff;border-radius:10px;padding:5px 9px;-webkit-text-stroke:0;font-weight:700}
+.qbar{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin:10px 2px 4px;font-weight:700}
+.tbar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--red);width:100%}
+.stage{position:relative;margin:10px auto 0;width:100%;aspect-ratio:4/3;border-radius:22px;background:var(--field);border:6px solid var(--ink);overflow:hidden;display:grid;place-items:center}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgba(8,6,4,.95);z-index:8;display:grid;place-items:center;padding:12px;cursor:zoom-out}#lb img{max-width:100%;max-height:100%;object-fit:contain}
+.hint{color:#f7ecc4;text-align:center;padding:14% 15%;font-size:clamp(16px,4.3vw,20px);font-weight:700;line-height:1.5}
+.hint small{display:block;font-size:13px;color:#c9b77a;margin-bottom:8px;font-weight:500}
+.hint p{margin:0 0 8px}
+.sample{text-align:center;font-size:13px;color:var(--mute);margin:6px 0 0}
+.ans{display:flex;gap:8px;margin-top:12px}
+.ans input{flex:1;border:2px solid var(--ink);background:var(--card);border-radius:14px;padding:12px 14px;font:600 18px/1.2 "Source Serif 4",serif;font-style:italic;min-height:54px}
+.ans input:disabled{opacity:.6}
+.state{text-align:center;font-weight:700;margin:8px 0 0;min-height:24px;font-size:15px}
+.rev{margin-top:12px;border-radius:18px;padding:14px 16px;background:var(--card);border:2px solid var(--ink)}
+.rev .nm{font-size:26px;margin:0}
+.rev .zh{color:var(--mute);margin:2px 0 8px}
+.dmg{font-weight:900;font-size:18px;margin:0 0 8px}
+.vd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;font-size:15px;align-items:baseline}
+.tag{border-radius:8px;padding:1px 8px;font-size:13px;font-weight:700;white-space:nowrap}
+.tag.s1{background:var(--ok2);color:var(--ok)}.tag.s5{background:var(--half2);color:var(--half)}.tag.s0{background:var(--red2);color:var(--red)}
+.vd i{font-family:"Source Serif 4",serif;overflow-wrap:anywhere}
+.idl{margin:10px 0 0;padding-left:20px;font-size:15px}
+.next{margin-top:12px}
+.end{text-align:center;padding:20px 0 8px}
+.end h2{font-size:clamp(32px,8vw,44px);font-weight:900;margin:6px 0;line-height:1.05}
+.end .spr{width:120px}
+.miss{list-style:none;padding:0;margin:12px 0 0;text-align:left}
+.miss li{border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
+.miss span{color:var(--mute);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:480px){.who .spr{width:40px}.who b{font-size:13px}.ht{width:12px;height:11px}.stage{border-width:4px}}
+img.spr{aspect-ratio:1;object-fit:cover;border-radius:22%;border:3px solid var(--yink);background:#fff}
+.hero img.spr{border-radius:28px;border-width:4px}
+</style>
+<section id="battle" class="hide">
+  <div class="arena" id="arena">
+  <div class="hud" aria-live="polite">
+    <div class="who" id="me"></div>
+    <div class="vs"><span>VS</span><b id="mode-lbl"></b></div>
+    <div class="who r" id="op"></div>
+  </div>
+<b class="avs" aria-hidden="true">VS</b><div class="f l" id="fl"></div><div class="f r" id="fr"></div></div>
+  <div id="fight">
+    <div class="qbar"><span id="qn"></span><span id="sec"></span></div>
+    <div class="tbar"><i id="tb"></i></div>
+    <div class="stage" id="stage"></div>
+    <p class="sample">點照片可以放大</p>
+    <form class="ans" id="ansf"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="打出完整學名，Enter 送出"><button class="btn" id="send">送出</button></form>
+    <p class="state" id="state"></p>
+    <div class="rev hide" id="rev"></div>
+  </div>
+  <div class="hide" id="end"></div>
+  <button class="btn ghost wide" id="quit" style="margin-top:18px">離開這場</button>
+</section>
+<div class="toast" id="toast"></div>
+<div id="lb" class="hide" role="dialog" aria-label="放大的標本照片"><img id="lb-img" alt="放大的標本照片"></div>
+
+<script src="vendor/peerjs.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SEC=20,HP=10;
+/* 角色：把 img 換成你畫的圖檔路徑（例如 'img/char1.png'）就會取代預設圖 */
+const CH=[{n:'奶思',img:'img/char/c1.jpg'},{n:'奶蛇',img:'img/char/c2.jpg'},{n:'奶蛋',img:'img/char/c3.jpg'},{n:'奶豬',img:'img/char/c4.jpg'},{n:'奶貓',img:'img/char/c5.jpg'}];
+const NEED=[0,5,10,15,20];
+let CATS=[['all','全部']],SUBS=[],SUB='',META={};
+function sprite(i,cls=''){const c=CH[i]||CH[0];if(c.img)return`<img class="spr ${cls}" src="${esc(c.img)}" alt="${esc(c.n)}">`;c.col=c.col||'#ffcf33';
+  return`<svg class="spr ${cls}" viewBox="0 0 100 100" role="img" aria-label="${esc(c.n)}"><path d="M50 10c25 0 40 19 40 45s-15 37-40 37S10 81 10 55 25 10 50 10z" fill="${c.col}" stroke="#1d1606" stroke-width="3"/><path d="M30 18l6 10M70 18l-6 10" stroke="#1d1606" stroke-width="3" stroke-linecap="round"/><ellipse cx="38" cy="52" rx="6" ry="8" fill="#1d1606"/><ellipse cx="62" cy="52" rx="6" ry="8" fill="#1d1606"/><circle cx="40" cy="49" r="2.2" fill="#fff"/><circle cx="64" cy="49" r="2.2" fill="#fff"/><path d="M43 67q7 6 14 0" stroke="#1d1606" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="27" cy="64" rx="6" ry="3.5" fill="#fff" opacity=".5"/><ellipse cx="73" cy="64" rx="6" ry="3.5" fill="#fff" opacity=".5"/></svg>`}
+function hearts(v){let h='';for(let k=0;k<HP;k++)h+=`<i class="ht" style="--f:${Math.max(0,Math.min(1,v-k))}"></i>`;return`<div class="hts" aria-label="剩 ${v} 顆心">${h}</div>`}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- 進度 ---------- */
+let ST={name:'',char:0,cat:'all',sub:'',games:0,stats:{}};
+try{Object.assign(ST,JSON.parse(localStorage.getItem('pzb-state')||'{}'))}catch(e){}
+let dbRef=null,cTimer=null;
+function save(){try{localStorage.setItem('pzb-state',JSON.stringify(ST))}catch(e){}if(dbRef){clearTimeout(cTimer);cTimer=setTimeout(()=>dbRef.set({...ST,ts:Date.now()}).then(()=>$('sync').textContent='進度已存到你的 Claude 帳號').catch(()=>$('sync').textContent='雲端暫時存不進去'),400)}}
+async function cloudInit(){if(!(window.claude&&claude.use))return;try{
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
+  const id=await user.id();if(!id)return;const ref=db.doc('data/users/'+id+'/state');
+  const snap=await Promise.race([ref.get(),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),10000))]);
+  if(snap.exists){const r=JSON.parse(JSON.stringify(snap.data()));
+    ST.games=Math.max(ST.games||0,+r.games||0);if(!ST.name&&r.name)ST.name=String(r.name).slice(0,12);
+    if(r.char!=null&&!localStorage.getItem('pzb-state'))ST.char=+r.char||0;
+    const rs=r.stats||{};for(const k in rs){const a=ST.stats[k]||[0,0],b=rs[k];if(Array.isArray(b)&&b[1]>a[1])ST.stats[k]=[+b[0]||0,+b[1]||0]}}
+  dbRef=ref;$('sync').textContent='進度已同步到你的 Claude 帳號';save();drawHome();
+}catch(e){}}
+const sk=sp=>SUB+':'+sp;
+function stat(sp,ok){const s=ST.stats[sk(sp)]||[0,0];ST.stats[sk(sp)]=[s[0]+(ok?1:0),s[1]+1]}
+const errRate=sp=>{const s=ST.stats[sk(sp)]||[0,0];return(s[1]-s[0]+1)/(s[1]+2)};
+
+/* ---------- 題庫 ---------- */
+let SP={},CARDS=[],CBY={};
+const pool=(cat=ST.cat)=>CARDS.filter(c=>cat==='all'||SP[c.sp].cat===cat);
+function pickWeak(n){const out=[],p=pool().map(c=>({c,w:errRate(c.sp)**2+.02}));while(out.length<n&&p.length){let t=p.reduce((a,x)=>a+x.w,0)*Math.random(),k=0;while(k<p.length-1&&(t-=p[k].w)>0)k++;out.push(p[k].c.id);p.splice(k,1)}return out}
+const pickRand=n=>{const ids=pool().map(c=>c.id);let out=[];while(out.length<n&&ids.length)out=out.concat(shuffle(ids.slice()));return out.slice(0,n)};
+
+/* ---------- 改答案：完全正確 1、差一點 0.5、錯 0 ---------- */
+const norm=s=>String(s||'').toLowerCase().normalize('NFKC').replace(/ü/g,'u').replace(/[^a-z0-9\u3400-\u9fff\s]/g,' ').replace(/\bspp?\b/g,' ').replace(/\s+/g,' ').trim();
+const cjk=s=>/[\u3400-\u9fff]/.test(s);
+function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const q=[i];for(let j=1;j<=n;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[n]}
+function grade(input,sp){const v=norm(input),s=SP[sp];if(!v)return{s:0,why:'沒作答'};
+  const acc=[s.ans,...(s.acc||[])].map(norm);
+  if(acc.some(a=>v===a||v.startsWith(a+' ')))return{s:1,why:'完全正確'};
+  for(const a of acc){if(cjk(a)){if(a.replace(/ /g,'').length>=3&&lev(v.replace(/ /g,''),a.replace(/ /g,''))<=1)return{s:.5,why:'差一個字'};continue}
+    const w=v.split(' ').slice(0,a.split(' ').length).join(' ');if(a.length>=5&&lev(w,a)<=2)return{s:.5,why:'拼字差一點'}}
+  const g=v.split(' ')[0];if(acc.some(a=>a.includes(' ')&&a.split(' ')[0]===g))return{s:.5,why:'屬名對、種名錯'};
+  return{s:0,why:'答錯'}}
+const TAG={1:'s1',.5:'s5',0:'s0'};
+
+/* ---------- 大廳 ---------- */
+function drawHome(){
+  $('name').value=ST.name||'';
+  const un=NEED.filter(n=>ST.games>=n).length;if(ST.char>=un)ST.char=0;
+  $('chars').innerHTML=CH.map((c,i)=>`<button class="ch" data-c="${i}" aria-pressed="${i===ST.char}" ${ST.games<NEED[i]?'disabled':''}>${sprite(i)}${esc(c.n)}<small>${ST.games<NEED[i]?NEED[i]+' 場':c.img?'已解鎖':'等你的圖'}</small></button>`).join('');
+  const nx=NEED.find(n=>n>ST.games);
+  $('unlock').textContent=`已完成 ${ST.games} 場`+(nx!=null?`，再 ${nx-ST.games} 場解鎖${CH[NEED.indexOf(nx)].n}。每場至少答一題才算，和機器人打也算。`:'，角色全部解鎖了！');
+  $('cats').innerHTML=CATS.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${k===ST.cat}">${l} <span>${pool(k).length}</span></button>`).join('');
+  const real=CARDS.filter(c=>c.img).length;
+  $('subs').innerHTML=SUBS.map(x=>`<button class="chip" data-s="${esc(x.id)}" aria-pressed="${x.id===SUB}">${esc(x.name)}</button>`).join('');
+  $('bank').textContent=CARDS.length?`題庫 ${real} 張照片，共 ${new Set(CARDS.map(c=>c.sp)).size} ${META.unit||'個答案'}。${META.note||''}`:'題庫載入中…';
+  $('hero-l').innerHTML=sprite(ST.char);$('hero-r').innerHTML=sprite((ST.char+1)%5,'r');
+}
+$('name').oninput=()=>{ST.name=$('name').value.trim().slice(0,12);save()};
+$('chars').onclick=e=>{const b=e.target.closest('[data-c]');if(!b||b.disabled)return;ST.char=+b.dataset.c;save();drawHome()};
+$('cats').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;ST.cat=b.dataset.k;save();drawHome()};
+$('subs').onclick=e=>{const b=e.target.closest('[data-s]');if(!b||b.dataset.s===SUB)return;ST.cat='all';loadSubject(b.dataset.s)};
+function loadSubject(id){const base='subjects/'+id+'/';$('bank').textContent='題庫載入中…';
+  return Promise.all(['meta','species','cards'].map(f=>fetch(base+f+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([m,s,c])=>{
+    SUB=id;ST.sub=id;META=m||{};SP={};CBY={};for(const x of s)SP[x.k]=x;CARDS=c.filter(x=>SP[x.sp]&&x.img).map(x=>({...x,img:base+x.img}));for(const x of CARDS)CBY[x.id]=x;
+    CATS=[['all','全部'],...(Array.isArray(META.cats)?META.cats:[])];if(!CATS.some(([k])=>k===ST.cat))ST.cat='all';
+    $('ans').placeholder=META.prompt||'打出答案，Enter 送出';save();drawHome()}).catch(()=>{$('bank').textContent='題庫載入失敗，請重新整理頁面'})}
+const myName=()=>ST.name||'同學';
+function show(id){for(const s of ['home','lobby','battle'])$(s).classList.toggle('hide',s!==id);$('hero').parentElement.classList.toggle('hide',id==='battle');window.scrollTo({top:0})}
+
+/* ---------- 對戰（機器人與線上共用）：各答各的，交卷馬上結算 ---------- */
+/* 答對：對手 −1；拼字差一點：對手 −½；答錯或時間到：自己 −½；兩邊在 2 秒內都打中對方 → 互相抵銷 */
+const CANCEL_MS=2000,QN=80;
+let B=null,tick=null,botT=null,fbT=null;
+function stopTimers(){clearInterval(tick);clearTimeout(botT);clearTimeout(fbT)}
+function hud(){
+  $('me').innerHTML=`<div><b>${esc(myName())}（你）</b>${hearts(B.hp[0])}<small class="prog">第 ${Math.max(1,B.mi+1)} 題</small></div>`;
+  $('op').innerHTML=`<div><b>${esc(B.on)}</b>${hearts(B.hp[1])}<small class="prog">答了 ${B.oi} 題</small></div>`;
+  $('mode-lbl').textContent=B.mode==='bot'?'練習':'線上';
+}
+function startBattle(o){stopTimers();B={hp:[HP,HP],mi:-1,oi:0,log:[],answered:false,last:[null,null],over:false,...o};show('battle');$('end').classList.add('hide');$('fight').classList.remove('hide');hud();arena()}
+const cardAt=i=>CBY[B.qs[i%B.qs.length]];
+/* 純計算：side 0／1 交了一題，分數 s；回傳事件 */
+function resolveHit(hp,last,side,s,now){
+  const o=1-side,cl=v=>Math.max(0,Math.min(HP,v));
+  if(!s){hp[side]=cl(hp[side]-.5);return{e:'self',w:side,d:.5}}
+  const L=last[o];
+  if(L&&!L.used&&now-L.t<=CANCEL_MS){L.used=true;last[side]=null;
+    hp[side]=cl(hp[side]+L.d);const net=s-L.d;
+    if(net>0)hp[o]=cl(hp[o]-net);else if(net<0)hp[side]=cl(hp[side]+net);
+    return{e:'clash',w:side,d:net}}
+  hp[o]=cl(hp[o]-s);last[side]={t:now,d:s,used:false};
+  return{e:'hit',w:side,d:s}}
+/* ---------- 打鬥動畫 ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function arena(){$('fl').innerHTML=sprite(ST.char);$('fr').innerHTML=sprite(B.oc);for(const id of ['fl','fr']){const f=$(id);f.getAnimations().forEach(a=>a.cancel());f.style.opacity=''}}
+function ctr(el){const a=$('arena').getBoundingClientRect(),r=el.getBoundingClientRect();return[r.left-a.left+r.width/2,r.top-a.top+r.height/2]}
+function popAt(x,y,txt,cls=''){const t=document.createElement('div');t.className='pop '+cls;t.textContent=txt;t.style.left=x+'px';t.style.top=Math.max(4,y)+'px';$('arena').appendChild(t);
+  t.animate([{transform:'translate(-50%,0) scale(.5)',opacity:0},{transform:'translate(-50%,-10px) scale(1.2)',opacity:1,offset:.18},{transform:'translate(-50%,-14px) scale(1)',opacity:1,offset:.6},{transform:'translate(-50%,-34px) scale(1)',opacity:0}],{duration:RM?1000:1400,easing:'ease-out'}).onfinish=()=>t.remove()}
+function pop(el,txt,cls=''){const [x,y]=ctr(el);popAt(x,y-el.offsetHeight/2-6,txt,cls)}
+function sparks(x,y,n,col){for(let k=0;k<n;k++){const sp=document.createElement('i');sp.className='spark';sp.style.left=x+'px';sp.style.top=y+'px';sp.style.background=col;$('arena').appendChild(sp);
+  const a=Math.PI*2*k/n+Math.random()*.5,r=34+Math.random()*40;
+  sp.animate([{transform:'translate(-50%,-50%) scale(1.2)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*r}px),calc(-50% + ${Math.sin(a)*r}px)) scale(.2)`,opacity:0}],{duration:560,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>sp.remove()}}
+function hop(el,h=12){if(!RM)el.animate([{transform:'translateY(0)'},{transform:`translateY(${-h}px)`},{transform:'translateY(0)'}],{duration:360,easing:'ease-out'})}
+function shake(){if(!RM)$('arena').animate([{transform:'translate(0,0)'},{transform:'translate(-5px,2px)'},{transform:'translate(5px,-2px)'},{transform:'translate(-2px,1px)'},{transform:'translate(0,0)'}],{duration:280})}
+function dash(A,dir,gap){A.animate([{transform:'translateX(0)'},{transform:`translateX(${-dir*16}px) scale(.92)`,offset:.3},{transform:`translateX(${dir*gap*.3}px) scale(1.12)`,offset:.55},{transform:'translateX(0)'}],{duration:640,easing:'ease-out'})}
+function bolt(x0,y0,x1,y1,big,cb){const b=document.createElement('i');b.className='bolt'+(big?'':' half');$('arena').appendChild(b);
+  b.animate([{left:x0+'px',top:y0+'px',transform:'translate(-50%,-50%) scale(.5)'},{left:x1+'px',top:y1+'px',transform:'translate(-50%,-50%) scale(1.25)'}],{duration:230,easing:'ease-in'}).onfinish=()=>{b.remove();cb()}}
+function hurt(D,dir){D.animate([{transform:'translateX(0)',filter:'none'},{transform:`translateX(${dir*24}px) rotate(${dir*14}deg)`,filter:'brightness(3) saturate(0)',offset:.15},{transform:`translateX(${dir*8}px) rotate(${-dir*6}deg)`,filter:'brightness(1.3)',offset:.45},{transform:'translateX(0)',filter:'none'}],{duration:560,easing:'ease-out'})}
+const DTXT=d=>d>=1?'−1':'−½';
+/* w：0＝左邊（你），1＝右邊（對手） */
+function play(ev,done){
+  const L=$('fl'),R=$('fr'),A=ev.w===0?L:R,D=ev.w===0?R:L,dir=ev.w===0?1:-1;
+  if(ev.e==='self'){pop(A,'答錯 −½','half');if(!RM)A.animate([{transform:'rotate(0)',filter:'none'},{transform:'rotate(-12deg)',filter:'sepia(1) saturate(4) hue-rotate(-40deg)',offset:.25},{transform:'rotate(10deg)',offset:.55},{transform:'rotate(0)',filter:'none'}],{duration:620});done();return}
+  if(RM){if(ev.e==='hit')pop(D,DTXT(ev.d),ev.d>=1?'':'half');else{const [x,y]=ctr($('arena'));popAt(x/1,30,'抵銷！','q')}done();return}
+  const [ax,ay]=ctr(A),[dx,dy]=ctr(D),gap=Math.abs(dx-ax);
+  if(ev.e==='hit'){dash(A,dir,gap);setTimeout(()=>bolt(ax+dir*gap*.25,ay,dx,dy,ev.d>=1,()=>{hurt(D,dir);sparks(dx,dy,ev.d>=1?14:8,ev.d>=1?'#ffcf33':'#ffa94d');pop(D,DTXT(ev.d),ev.d>=1?'':'half');if(ev.d>=1)shake();done()}),340);return}
+  /* 抵銷：兩顆光球在中間對撞 */
+  const mx=(ax+dx)/2,my=(ay+dy)/2;dash(L,1,gap);dash(R,-1,gap);let n=0;
+  const hitMid=()=>{if(++n<2)return;sparks(mx,my,18,'#fff');sparks(mx,my,10,'#ffcf33');popAt(mx,my-40,'抵銷！','q');shake();
+    if(ev.d){const V=ev.d>0?D:A,vd=ev.d>0?dir:-dir;setTimeout(()=>{hurt(V,vd);pop(V,DTXT(Math.abs(ev.d)),'half')},250)}done()};
+  setTimeout(()=>{const [lx,ly]=ctr(L),[rx,ry]=ctr(R);bolt(lx+gap*.25,ly,mx,my,true,hitMid);bolt(rx-gap*.25,ry,mx,my,true,hitMid)},340)}
+function ko(leftLoses){const lo=$(leftLoses?'fl':'fr'),wi=$(leftLoses?'fr':'fl');if(RM){lo.style.opacity='.35';return}
+  lo.animate([{transform:'rotate(0)',opacity:1},{transform:`rotate(${leftLoses?-90:90}deg) translateY(8px)`,opacity:.45}],{duration:720,easing:'cubic-bezier(.5,0,.7,1.4)',fill:'forwards'});
+  wi.animate([{transform:'translateY(0)'},{transform:'translateY(-24px)'},{transform:'translateY(0)'}],{duration:480,iterations:3,delay:500,easing:'ease-out'})}
+/* 事件 → 動畫 → 更新血量 → 檢查勝負 */
+function apply(ev){if(!B||B.over)return;const hp=B.hp.slice();play(ev,()=>{if(!B||B.over)return;hud();if(B.mode!=='guest'&&(hp[0]<=0||hp[1]<=0))setTimeout(()=>{if(B&&!B.over)endGame()},700)})}
+function endGame(){if(B.mode==='host')hostPublish('e');finish()}
+/* ---------- 出題與作答 ---------- */
+function askQ(i){
+  clearInterval(tick);clearTimeout(fbT);if(!B||B.over)return;B.mi=i;B.cur=null;const c=cardAt(i);
+  $('qn').textContent=`第 ${i+1} 題`;$('rev').classList.add('hide');$('state').textContent='';hud();
+  $('stage').innerHTML=`<img src="${esc(c.img)}" alt="標本照片（點一下放大）">`;
+  const n=cardAt(i+1);if(n){const p=new Image();p.src=n.img}
+  const inp=$('ans');inp.value='';inp.disabled=false;$('send').disabled=false;inp.focus({preventScroll:true});
+  B.t0=Date.now();const tb=$('tb');
+  const upd=()=>{const left=Math.max(0,SEC-(Date.now()-B.t0)/1000);tb.style.width=(left/SEC*100)+'%';$('sec').textContent=Math.ceil(left)+' 秒';if(left<=0){clearInterval(tick);submit(true)}};
+  upd();tick=setInterval(upd,200);
+}
+function submit(timeout){if(!B||B.over||B.cur)return;clearInterval(tick);
+  const t=timeout?'':$('ans').value.trim().slice(0,60),c=cardAt(B.mi),g=grade(t,c.sp);
+  B.cur={t,...g};if(t)B.answered=true;stat(c.sp,g.s===1);B.log.push({sp:c.sp,st:c.st,me:B.cur});save();
+  $('ans').disabled=true;$('send').disabled=true;hop($('fl'));
+  if(B.mode==='bot'||B.mode==='host'){const ev=resolveHit(B.hp,B.last,0,g.s,Date.now());apply(ev);if(B.mode==='host')hostEvent(ev)}
+  else if(B.mode==='guest'){B.sent=(B.sent||[]).concat({k:B.mi+1,i:B.mi,t}).slice(-6);NET.r.presence({a:{g:B.gid,list:B.sent}}).catch(()=>{})}
+  feedback(c,g,t,timeout);
+}
+function feedback(c,g,t,timeout){const s=SP[c.sp];
+  const head=g.s===1?`<p class="dmg" style="color:var(--ok)">完全正確！${esc(B.on)} −1</p>`:g.s===.5?`<p class="dmg" style="color:var(--half)">${g.why}，${esc(B.on)} −½</p>`:`<p class="dmg" style="color:var(--red)">${timeout?'時間到':'答錯'}，你自己 −½</p>`;
+  $('rev').innerHTML=head+`<p class="nm sci">${esc(s.ans)}</p><p class="zh">${esc(s.zh)}${c.st?`・${esc(c.st)}`:''}</p>`+(g.s<1?`<p class="meta" style="margin:0">你寫：${t?`<i class="sci">${esc(t)}</i>`:'（沒寫）'}</p>`:'')+`<button class="btn wide next" id="nx">下一題（Enter）</button>`;
+  $('rev').classList.remove('hide');$('sec').textContent='';
+  const go=()=>{clearTimeout(fbT);if(B&&!B.over)askQ(B.mi+1)};$('nx').onclick=go;B.go=go;
+  fbT=setTimeout(go,g.s===1?1200:2800);
+  $('rev').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('ansf').onsubmit=e=>{e.preventDefault();submit(false)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('lb').classList.add('hide');return}
+  if(e.key==='Enter'&&B&&B.cur&&!B.over&&!$('battle').classList.contains('hide')&&$('lb').classList.contains('hide')&&e.target.id!=='ans'){e.preventDefault();B.go&&B.go()}});
+$('stage').onclick=e=>{const im=e.target.closest('img');if(!im)return;$('lb-img').src=im.src;$('lb').classList.remove('hide')};
+$('lb').onclick=()=>{$('lb').classList.add('hide');if(B&&!B.cur&&!B.over)$('ans').focus({preventScroll:true})};
+function finish(why){
+  stopTimers();if(!B||B.over)return;B.over=true;const won=B.hp[0]>B.hp[1],tie=B.hp[0]===B.hp[1];
+  if(B.answered&&!B.counted){B.counted=true;const before=ST.games;ST.games++;save();const k=NEED.indexOf(ST.games);if(k>0&&before<NEED[k])setTimeout(()=>toast(`解鎖新角色：${CH[k].n}！`),600)}
+  const miss=B.log.filter(x=>x.me.s<1),right=B.log.length-miss.length;
+  $('fight').classList.add('hide');const e=$('end');e.classList.remove('hide');
+  e.innerHTML=`<div class="end">${sprite(won?ST.char:B.oc)}<h2>${why?esc(why):tie?'平手':won?'你贏了！':'輸了，再來一場'}</h2><p class="meta">剩下的心：你 ${B.hp[0]}・${esc(B.on)} ${B.hp[1]}　|　你答了 ${B.log.length} 題，全對 ${right} 題</p></div>`+
+   (miss.length?`<div class="box"><h2>這場沒完全答對的蟲</h2><ul class="miss">${miss.map(x=>`<li><span class="sci">${esc(SP[x.sp].ans)}</span> ${esc(SP[x.sp].zh)}${x.st?`・${esc(x.st)}`:''}<br><span>你寫：${x.me.t?esc(x.me.t):'（沒寫）'}・${x.me.why}</span></li>`).join('')}</ul><p class="meta">這些蟲之後和機器人對戰會更常出現。</p></div>`:'')+
+   `${B.mode==='guest'?'<p class="meta" style="text-align:center">房主按「再來一場」就會自動開始。</p>':''}<div class="row" style="margin-top:14px">${B.mode==='guest'?'':`<button class="btn" id="again" style="flex:1">再來一場</button>`}<button class="btn ghost" id="home2" style="flex:1">回大廳</button></div>`;
+  if($('again'))$('again').onclick=()=>B.mode==='bot'?startBot():hostStart();
+  $('home2').onclick=leaveAll;hud();if(!tie)ko(!won);else if(why)ko(false);
+}
+function leaveAll(){stopTimers();if(B&&B.mode!=='bot'&&NET.r){NET.r.leave().catch(()=>{});NET.r=null}B=null;drawHome();show('home')}
+$('quit').onclick=()=>{if(B&&!B.over&&B.mode!=='bot'&&NET.r)NET.r.presence({quit:true}).catch(()=>{});leaveAll()};
+
+/* ---------- 機器人：專出你常錯的蟲，自己照自己的速度答 ---------- */
+function startBot(){if(!pool().length)return toast('這個範圍沒有題目');startBattle({mode:'bot',on:'機器人',oc:(ST.char+1+Math.floor(Math.random()*4))%5,qs:pickWeak(QN)});askQ(0);botNext()}
+function botNext(){botT=setTimeout(()=>{if(!B||B.over||B.mode!=='bot')return;const r=Math.random(),s=r<.6?1:r<.8?.5:0;B.oi++;apply(resolveHit(B.hp,B.last,1,s,Date.now()));botNext()},5000+Math.random()*10000)}
+$('go-bot').onclick=startBot;
+
+/* ---------- 線上房間（房主算血量，兩邊各答各的） ---------- */
+const NET={room:null,r:null,code:'',role:''};
+/* 獨立網站版：用 PeerJS 點對點連線，模擬 claude.ai 的 presence（雙方各自送出最新狀態） */
+function netInit(){if(window.Peer){NET.room=true;$('on-off').classList.add('hide');$('on-ok').classList.remove('hide')}else netOff()}
+function netOff(){$('on-off').textContent='線上連線元件沒有載入成功，先和機器人練習吧（重新整理可以再試一次）。'}
+function peerRoom(code,role){return new Promise((res,rej)=>{
+  const id='pzb-battle-'+code;let peer,conn=null,remote=null,mine={},subs=[],done=false;
+  const fire=()=>{for(const f of subs)try{f({})}catch(e){}};
+  const send=()=>{if(conn&&conn.open)try{conn.send({p:mine})}catch(e){}};
+  const setup=c=>{if(conn&&conn.open&&c!==conn){c.on('open',()=>c.close());return}conn=c;
+    c.on('open',()=>{send();if(!done){done=true;res(api)}});
+    c.on('data',d=>{if(d&&typeof d==='object'&&d.p&&typeof d.p==='object'){remote=d.p;fire()}});
+    c.on('close',()=>{if(conn===c){conn=null;remote=null;fire()}});
+    c.on('error',()=>{})};
+  const api={presence(patch){for(const k in patch){if(patch[k]===null)delete mine[k];else mine[k]=patch[k]}send();return Promise.resolve()},
+    peers(){return remote?[{peer:'remote',presence:remote,kind:'viewer',sameTab:false,isMe:false}]:[]},
+    onPeers(fn){subs.push(fn);setTimeout(()=>fn({}),0);return()=>{}},
+    leave(){subs=[];try{conn&&conn.close()}catch(e){}try{peer.destroy()}catch(e){}return Promise.resolve()}};
+  peer=role==='h'?new Peer(id):new Peer();
+  peer.on('error',e=>{if(!done){done=true;rej((e&&e.type)||'error');try{peer.destroy()}catch(x){}}});
+  peer.on('disconnected',()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}});
+  if(role==='h'){peer.on('open',()=>{if(!done){done=true;res(api)}});peer.on('connection',setup)}
+  else peer.on('open',()=>setup(peer.connect(id,{reliable:true})));
+  setTimeout(()=>{if(!done){done=true;rej('timeout');try{peer.destroy()}catch(e){}}},15000)})}
+async function joinRoom(code,role){toast('連線中…');
+  try{const r=await peerRoom(code,role);NET.r=r;NET.code=code;NET.role=role;
+    await r.presence({role,n:myName(),c:ST.char,sub:SUB,quit:null,a:null,g:null});
+    r.onPeers(onPeers);$('lob-code').textContent=code;show('lobby');drawLobby();
+  }catch(e){toast(e==='peer-unavailable'?'找不到這個房號，確認一下有沒有打錯':e==='unavailable-id'?'房號撞到了，再按一次開房間':'連不上：這個網路可能擋住點對點連線')}}
+const others=()=>NET.r?NET.r.peers().filter(p=>!p.sameTab&&p.kind==='viewer'):[];
+const hostPeer=()=>others().find(p=>p.presence.role==='h');
+const guestPeer=()=>others().find(p=>p.presence.role==='g');
+function drawLobby(){if(!NET.r)return;const ps=[{me:1,presence:{n:myName(),c:ST.char,role:NET.role}},...others().filter(p=>p.presence.role)];
+  $('lob-list').innerHTML=ps.map(p=>`<li>${sprite(+p.presence.c||0)}${esc(String(p.presence.n||'同學').slice(0,12))}${p.me?'（你）':''}<em>${p.presence.role==='h'?'房主':'挑戰者'}</em></li>`).join('');
+  const host=NET.role==='h';$('lob-start').classList.toggle('hide',!host);$('lob-start').disabled=!guestPeer();
+  const hs=host?SUB:(hostPeer()&&hostPeer().presence.sub);const sn=(SUBS.find(x=>x.id===hs)||{}).name;
+  $('lob-msg').textContent=(sn?`科目：${sn}。`:'')+(host?(guestPeer()?'人到齊了，按開始！':'等同學輸入房號加入…'):(hostPeer()?'等房主按開始…':'找不到房主，確認房號對不對'))}
+$('go-host').onclick=()=>joinRoom(String(100000+Math.floor(Math.random()*900000)),'h');
+$('go-join').onclick=()=>{const c=$('code-in').value.replace(/\D/g,'');if(c.length!==6)return toast('房號是 6 位數字');joinRoom(c,'g')};
+$('code-in').onkeydown=e=>{if(e.key==='Enter')$('go-join').click()};
+$('lob-leave').onclick=leaveAll;
+$('lob-start').onclick=hostStart;
+function hostStart(){const g=guestPeer();if(!g){toast('對手不在房間裡了');return leaveAll()}
+  if(!pool().length)return toast('這個範圍沒有題目');
+  startBattle({mode:'host',gid:Math.random().toString(36).slice(2,8),gp:g.peer,on:String(g.presence.n||'同學').slice(0,12),oc:+g.presence.c||0,qs:pickRand(QN),seq:0,ev:[],gk:0});
+  hostPublish('p');askQ(0)}
+function hostPublish(ph){NET.r.presence({g:{id:B.gid,sub:SUB,qs:B.qs,ph,hp:B.hp,hi:B.log.length,gp:B.gp,ev:B.ev}}).catch(()=>{})}
+let subLoading=false;
+/* 房主的事件以「誰」記：h＝房主、g＝挑戰者 */
+function hostEvent(ev){B.seq++;B.ev=B.ev.concat({k:B.seq,w:ev.w===0?'h':'g',e:ev.e,d:ev.d}).slice(-8);hostPublish(B.hp[0]<=0||B.hp[1]<=0?'e':'p')}
+function onPeers(){
+  if(!NET.r)return;if(!$('lobby').classList.contains('hide'))drawLobby();
+  if(NET.role==='h'){if(!B||B.mode!=='host'||B.over)return;const g=others().find(p=>p.peer===B.gp);
+    if(!g||g.presence.quit){finish('對手離開了，算你贏');return}
+    const a=g.presence.a;if(!a||a.g!==B.gid||!Array.isArray(a.list))return;
+    for(const it of a.list){const k=+it.k||0;if(k<=B.gk)continue;B.gk=k;const i=+it.i||0;const c=cardAt(i);if(!c)continue;
+      const s=grade(String(it.t||'').slice(0,60),c.sp).s;B.oi=Math.max(B.oi,i+1);
+      const ev=resolveHit(B.hp,B.last,1,s,Date.now());apply(ev);hostEvent(ev);if(B.over)break}
+    hud();return}
+  const h=hostPeer();
+  if(!h){if(B&&B.mode==='guest'&&!B.over)finish('房主離開了');return}
+  if(h.presence.quit&&B&&B.mode==='guest'&&!B.over){finish('房主離開了');return}
+  const g=h.presence.g;if(!g||!Array.isArray(g.qs))return;
+  if(g.sub&&g.sub!==SUB&&(!B||B.gid!==g.id)){if(!subLoading&&SUBS.some(x=>x.id===g.sub)){subLoading=true;loadSubject(String(g.sub)).then(()=>{subLoading=false;onPeers()})}return}
+  if(g.qs.some(id=>!CBY[id]))return;
+  if(!B||B.gid!==g.id){if(g.ph==='e')return;startBattle({mode:'guest',gid:g.id,on:String(h.presence.n||'房主').slice(0,12),oc:+h.presence.c||0,qs:g.qs,seen:0,sent:[]});askQ(0)}
+  if(B.over)return;
+  B.oi=+g.hi||0;
+  const hp=Array.isArray(g.hp)?g.hp:[HP,HP];B.hp=[+hp[1]||0,+hp[0]||0];
+  for(const ev of (Array.isArray(g.ev)?g.ev:[])){const k=+ev.k||0;if(k<=B.seen)continue;B.seen=k;
+    if(['hit','self','clash'].includes(ev.e))apply({e:ev.e,w:ev.w==='g'?0:1,d:+ev.d||0})}
+  if(g.ph==='e')setTimeout(()=>{if(B&&!B.over)finish()},900);else hud();
+}
+
+/* ---------- 啟動 ---------- */
+drawHome();
+fetch('subjects/index.json').then(r=>r.json()).then(l=>{SUBS=Array.isArray(l)?l:[];const id=SUBS.some(x=>x.id===ST.sub)?ST.sub:(SUBS[0]&&SUBS[0].id);if(id)loadSubject(id)}).catch(()=>{$('bank').textContent='科目清單載入失敗，請重新整理頁面'});
+netInit();
+}
+</script>
+</body>
+</html>
